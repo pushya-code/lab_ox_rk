@@ -1,0 +1,7 @@
+{
+  "name": "LabRequestLineItemReading",
+  "label": "Lab Request Line Item Reading",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Quote",
+  "label": "Quote",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "Quote"
+}

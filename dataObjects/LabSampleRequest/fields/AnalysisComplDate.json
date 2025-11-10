@@ -1,0 +1,9 @@
+{
+  "name": "AnalysisComplDate",
+  "label": "AnalysisComplDate",
+  "dataType": "DateTime",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Field3",
+  "label": "Field3",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

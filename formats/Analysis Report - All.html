@@ -1,0 +1,569 @@
+<div class="body">
+    <style>
+        @media screen {
+            .body {
+                border: 1px solid black;
+                padding: 10px;
+                margin: 10px;
+            }
+            .print-only {
+                display: none;
+            }
+            .page-content {
+                position: static;
+                padding-bottom: 0;
+            }
+            .repeating-footer {
+                position: static;
+                margin-top: 20px;
+                display: none;
+            }
+            .screen-only {
+                display: block;
+            }
+        }
+        @media print {
+            @page {
+                size: auto;
+                margin: 10mm;
+            }
+            body { 
+                font-family: Arial, sans-serif; 
+                font-size: 12px;
+                margin: 0; 
+                padding: 0; 
+                width: auto; 
+                line-height: 1.2 !important;
+                counter-reset: reportpage 0;
+            }
+            .body {
+                /* border: 1px solid black; */
+                box-sizing: border-box;
+            }
+            .container { 
+                max-width: none;
+                width: 100%; 
+                margin: 0 auto; 
+                padding: 0;
+                box-sizing: border-box;
+            }
+            .print-only {
+                display: block;
+            }
+            .screen-only {
+                display: none !important;
+            }
+            table { 
+                page-break-inside: auto !important; 
+                break-inside: auto !important;
+                width: 100%; 
+                border-collapse: collapse; 
+                margin-bottom: 10px !important;
+                border-spacing: 0px;
+            }
+            tr {
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            td, th { 
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+                border: 1px solid black; 
+                padding: 1px 3px !important;
+                text-align: left; 
+                font-size: 12px;
+                line-height: 1.1 !important;
+            }
+            th {
+                background-color: #f0f0f0;
+            }
+            h2 {
+                text-align: center;
+                font-size: 16px;
+                font-weight: bold;
+                margin: 20px 0 10px 0;
+            }
+            h3 { 
+                page-break-after: avoid; 
+                text-align: center; 
+                font-size: 14px;
+                margin: 20px 0 10px 0;
+            }
+            .page-number { 
+                display: flex; 
+                justify-content: space-between; 
+                font-weight: bold; 
+                font-size: 11px; 
+                margin-top: 1mm;
+                margin-bottom: 0;
+            }
+            .details-table {
+                font-size: 13px;
+            }
+            .details-table th, .details-table td {
+                padding: 3px 5px;
+                font-size: 13px;
+                line-height: 1.2;
+            }
+            .footer-notes {
+                font-size: 7px;
+                line-height: 1.1;
+                justify-content: left;
+            }
+            .footer-notes p {
+                margin: 0 0 1px 0 !important;
+                justify-content: left;
+            }
+            .header-section {
+                line-height: 1.2 !important;
+            }
+            .header-section div {
+                line-height: 1.2 !important;
+            }
+            .header-section strong {
+                line-height: 1.2 !important;
+            }
+            .page-content {
+                position: relative;
+                padding-bottom: 25mm !important; /* reserve space for footer */
+                box-sizing: border-box;
+                page-break-after: avoid;
+                counter-increment: reportpage;
+            }
+            .repeating-footer {
+                position: relative;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 3mm 8mm;
+                box-sizing: border-box;
+                width: 100%;
+                font-size: 11px;
+                border-top: 1px solid black;
+                z-index: 5; 
+            }
+            .repeating-footer .current-page::after {
+                content: counter(reportpage);
+            }
+            .repeating-footer p {
+                margin: 0 0 0.5mm 0;
+                text-align: center;
+            }
+            .repeating-footer .page-number {
+                display: flex; 
+                justify-content: space-between; 
+                font-weight: bold; 
+                font-size: 11px; 
+                margin-top: 1mm;
+                margin-bottom: 0;
+            }
+            .repeating-footer .reg-line {
+                border-top: 1px solid black;
+                margin: 5px 0;
+                width: 100%;
+            }
+            .signatures {
+                margin-top: 15px;
+                margin-bottom: 15px;
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                font-size: 10px;
+                line-height: 1.3;
+                border-top: none;
+            }
+        }
+        .row { display: flex; flex-wrap: wrap; margin: 0; }
+        .col-lg-12 { flex: 0 0 100%; max-width: 100%; }
+        .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid black; padding: 5px; text-align: left; }
+        th { background-color: #f0f0f0; }
+        .header-table { margin-top: 20px; }
+        .header-table td { vertical-align: top;}
+        .signature-left { width: 50%; text-align: left; }
+        .signature-right { width: 50%; text-align: right; }
+        .signature-line { border-bottom: 1px solid black; height: 20px; }
+        .repeating-footer {
+            margin-top: 20px;
+        }
+    </style>
+    <div class="container">
+    </div>
+</div>
+<script>
+function formatDate(dateStr) {
+    if (!dateStr) return '--';
+    var d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '--';
+    return d.toLocaleDateString('en-GB');
+}
+function getTwoDigitInt(num) {
+    return ('0' + num).slice(-2);
+}
+function buildTable(items, startSr, theadHtml) {
+    if (items.length === 0) return '';
+    var tbody = '';
+    $.each(items, function(idx, item) {
+        var sr = startSr + idx + 1;
+        var unit = item.unit || '-';
+        var analysisResult = item.testResult || '-';
+        var fsLimit = item.specification || '-';
+        var testMethod = item.testMethod || 'FSSAI 02 XX 2021';
+        tbody += `
+            <tr style="text-align: center; vertical-align: middle;">
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${sr}</td>
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${item.name}</td>
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${unit}</td>
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${analysisResult}</td>
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${fsLimit}</td>
+                <td style="border: 1px solid black; padding: 3px 5px; text-align: center; vertical-align: middle;">${testMethod}</td>
+            </tr>`;
+    });
+    return `
+        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+            <thead>${theadHtml}</thead>
+            <tbody>${tbody}</tbody>
+        </table>`;
+}
+
+function foDynamicComponentJS() {
+    var requestSampleList = labRequestObj.requestSampleList || [];
+    var requestTests = [];
+    if (requestSampleList.length > 0) {
+        requestTests = requestSampleList[0].requestTests || [];
+    }
+    var requestLineItems = [];
+    if (requestTests.length > 0) {
+        requestLineItems = requestTests[0].lineItems || [];
+    }
+
+    var chemicalItems = [];
+    var fattyItems = [];
+    var chemicalSrStart = 0;
+    var fattySrStart = 0;
+    $.each(requestLineItems, function(idx, item) {
+        var pg = (item.parameterGroup || 'GENERAL').toUpperCase();
+        if (pg.includes('CHEMICAL')) {
+            chemicalItems.push(item);
+        } else if (pg.includes('FATTY') || pg.includes('ACID')) {
+            fattyItems.push(item);
+        }
+    });
+
+    var hasChemical = chemicalItems.length > 0;
+    var hasFatty = fattyItems.length > 0;
+    var totalPages = 1 + (hasChemical ? 1 : 0) + (hasFatty ? 1 : 0);
+    var totalStr = getTwoDigitInt(totalPages);
+    var pageOfTotal = totalPages > 1 ? ` of ${totalStr}` : '';
+
+    var theadHtml = `
+        <tr style="background-color: #f0f0f0; text-align: center;">
+        <th style="border: 1px solid black; padding: 3px 5px; width: 5%; text-align: center; vertical-align: middle;">Sr. No.</th>
+        <th style="border: 1px solid black; padding: 3px 5px; width: 25%; text-align: center; vertical-align: middle;">Particular Test Name</th>
+        <th style="border: 1px solid black; padding: 3px 5px; width: 10%; text-align: center; vertical-align: middle;">Unit</th>
+        <th style="border: 1px solid black; padding: 3px 5px; width: 15%; text-align: center; vertical-align: middle;">Analysis Results</th>
+        <th style="border: 1px solid black; padding: 3px 5px; width: 20%; text-align: center; vertical-align: middle;">F.S. Standard Limits</th>
+        <th style="border: 1px solid black; padding: 3px 5px; width: 25%; text-align: center; vertical-align: middle;">Test Method</th>
+        </tr>`;
+
+
+    // Header HTML
+    const reportResourceMap = {};
+    $('.reportResource').each(function () {
+        const resourceName = $(this).attr('id');
+        reportResourceMap[resourceName] = $(this).html();
+    });
+
+    let agmarkLogo = reportResourceMap['Agmark']
+        ? reportResourceMap['Agmark'].replace(/<img([^>]+)>/gi, '<img style="height:90px;" $1>')
+        : '<div>AGMARK Missing</div>';
+
+    let nablLogo = reportResourceMap['NABL_logo']
+        ? reportResourceMap['NABL_logo'].replace(/<img([^>]+)>/gi, '<img style="height:90px;" $1>')
+        : '<div>NABL Missing</div>';
+
+    var headerHtml = ` 
+        <div class="header-section" style="width:100%; display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; font-family: Calibri, sans-serif;">
+            <!-- NABL -->
+            <div style="width:13%; text-align:center;">
+                <div style="margin-bottom:4px;">${nablLogo}</div>
+            </div>
+
+            <!-- AGMARK -->
+            <div style="width:15%; text-align:center;color:#2B378E;">
+                <b>AGMARK</b><br>
+                <div>${agmarkLogo}</div>
+                <div style="font-size:11px; line-height:1.1; margin-top:4px;">
+                    QC/I/306 (19-6-03)<br>
+                    APPROVED BY AGMARK (Govt. of India)<br>
+                    ISO 9001:2008 Certified Company
+                </div>
+            </div>
+
+            <!-- RKLAB Logo -->
+            <div style="width:17%; text-align:center;">
+                <img src="/resources/company/704127fdfb4043e5bd637d757ebab057/logo" 
+                    alt="R.K. Lab Logo" style="height:90px; margin-bottom:4px;">
+                <div style="font-size:12px; line-height:1.1;">
+                    Innovation & Quality Providing Food<br>
+                    Testing Company
+                </div>
+            </div>
+        <div></div>
+            <!-- Company Info -->
+            <div style="width:30%; text-align:left; font-size:12px; line-height:1.1;">
+                <strong style="font-size:12px;">R. K. ANALYTICAL LABORATORIES PVT. LTD.</strong><br>
+                Plot No. 1114, G.I.D.C.-2,<br>
+                Sabalpur, JUNAGADH-362 002.<br>
+                Mo. 98790 02937<br>
+                E-mail: rklabc@yahoo.com
+            </div>
+        </div>
+        `;
+
+    // Title HTML
+    var titleHtml = `
+        <div style="text-align: center; margin: 10px 0;">
+            <h2>TEST REPORT</h2>
+        </div>
+    `;
+    // Details table HTML
+    var customer = requestObj.customer || {};
+    var customerName = customer.name || requestObj.customerName || '';
+    var customerBillingStreet = customer.billingStreet || customer.street || '';
+    var customerBillingStreet2 = customer.billingStreet2 || '';
+    var customerBillingCity = customer.billingCity || customer.city || '';
+    var customerBillingPostalCode = customer.billingPostalCode || customer.postalCode || '';
+    var customerBillingState = customer.billingState || customer.state || '';
+    var customerAddress = `${customerName}<br>${customerBillingStreet}<br>${customerBillingStreet2}, ${customerBillingCity} - ${customerBillingPostalCode}<br>${customerBillingState}`;
+    var sellerBuyerParty = `${requestObj.architectName || '--'}<br>${requestObj.consultantName || '--'}`;
+    var notifyParty = `${requestObj.contractorName || '--'}`;
+    var sampleAreaVehicle = `${requestObj.sampleGivenBy || '--'}`;
+    var quantityMaterial = `${requestObj.hsn || '--'}`;
+    var sampleDrawnSubmittedBy = `${requestObj.sampleDrawnBy || '--'}`;
+    var sampleSealStampDetails = `${requestObj.field3 || '--'}`;
+    var anyOtherInfo = `${requestObj.field2 || '--'}`;
+    var gradeVarietyType = `${requestObj.grade || '--'}`;
+    var noOfBagsQuantityMaterial = `${requestObj.hsn || '--'}`;
+    var quantitySample = `${requestObj.modeOfPacking || ''}`;
+    var modeSample = `${requestObj.modeOfPacking || ''}`;
+    var sampleUnit = requestObj.sampleUnit || '';
+    var detailsHtml = `
+        <table class="details-table" style="width: 100%; border-collapse: collapse; margin-top: 10px; font-family: Calibri, sans-serif; font-size: 11px;">
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px; width: 20%;">Report Ref. No.:</th>
+                <td style="border: 1px solid black; padding: 3px 5px; width: 30%;">${requestObj.referenceNumber || ''}</td>
+                <th style="border: 1px solid black; padding: 3px 5px; width: 20%;">Issue Date:</th>
+                <td style="border: 1px solid black; padding: 3px 5px; width: 30%;">${formatDate(requestObj.reportDate)}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">ULR No.</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.ulrNumber || '-'}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Sample Code No.</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${labRequestObj.requestSampleList[0].sampleId || ''}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Name & Address of Company / Person</th>
+                <td colspan="3" style="border: 1px solid black; padding: 3px 5px;">${customerAddress}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Name & Address of Seller / Buyer Party</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${sellerBuyerParty}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Name & Address of Notify Party</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${notifyParty}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Commodity / Product</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.field1}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Product Code (Group)</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.EnvironmentCondition}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Sample Area / Vehicle No.</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${sampleAreaVehicle}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Discipline</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.analysisGroup}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Sample Seal / Stamp Details</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${sampleSealStampDetails}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Batch No. / Code No. / Bill No.:</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.batchNumber}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Quantity of Material</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${quantityMaterial}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Sample Drawn / Submitted By</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${sampleDrawnSubmittedBy}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Received Sample Condition</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.sampleCondition}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Quantity of Sample</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${requestObj.modeOfPacking}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Date of Mfg.</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${formatDate(requestObj.manufacturingDate)}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Any Other Information</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${anyOtherInfo}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Date of Sampling</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${formatDate(requestObj.drawnDate)}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Date of Exp.</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${formatDate(requestObj.expiryDate)}</td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid black; padding: 3px 5px;">Date of Sample Receipt</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${formatDate(requestObj.receivedDate)}</td>
+                <th style="border: 1px solid black; padding: 3px 5px;">Date of Testing</th>
+                <td style="border: 1px solid black; padding: 3px 5px;">${formatDate(requestObj.analysisStartDate)}</td>
+            </tr>
+        </table>
+    `;
+
+    var remarksDiv = labRequestObj.analysisRemarks ? `<div style="margin-top: 20px; text-align: left; font-size:11px;">Remarks: ${labRequestObj.analysisRemarks}</div>` : '';
+
+    var endLineHtml = "";
+
+    var signaturesHtml = `
+        <div style="width: 100%; height: 10px; text-align: center;">
+            <span style="background-color: #ffffff; padding: 0 10px;">
+                --- End of the Test Report ---
+            </span>
+        </div>
+        <div class="signatures">
+            <div class="signature-left" style="font-weight: bold;">
+                Reviewed By<br>
+                (T.M. Vasaviya)<br>
+                Chemist
+            </div>
+            <div class="signature-right" style="font-weight: bold;">
+                Authorized By<br>
+                (Mr. Raj Vasaviya)<br>
+                (Q.M. Chemist)
+            </div>
+        </div>
+    `;
+
+    var notesHtml = `
+    <div class="footer-notes" style="text-align: left; font-size: 10px; line-height: 1.3; margin-top: 10px;">
+        <p style="margin: 2px 0; text-align: left;">
+            <strong>WARNING:</strong> THIS IS A COMPUTER-GENERATED COPY OF THE REPORT. WE DO NOT TAKE ANY RESPONSIBILITY FOR CHANGES OR EDITING DONE BY ANY OUTSIDER. IF YOU REQUIRE THE ORIGINAL COPY OF THE REPORT, PLEASE CONTACT US.
+        </p>
+        <p style="margin: 4px 0; text-align: left;"><b>NOTE:</b></p>
+        <p style="margin: 2px 0; text-align: left;">Results relate to the Sample Tested Only.</p>
+        <p style="margin: 2px 0; text-align: left;">Product data are provided by the Customer. The laboratory is not responsible for customer-provided data when it affects the validity of test results.</p>
+        <p style="margin: 2px 0; text-align: left;">Samples will be retained for a period of 15 (fifteen) days only (non-perishable items). Perishable items will be destroyed after completion of testing.</p>
+        <p style="margin: 2px 0; text-align: left;">This report shall not be published, advertised, reproduced, or used for any legal purpose without written permission from the Director, R.K. Analytical Laboratories Pvt. Ltd., Junagadh.</p>
+        <p style="margin: 2px 0; text-align: left;">This analysis has been performed to the best of our ability. Our responsibility is limited to proven negligence.</p>
+    </div>
+`;
+
+
+    var fullEndContent = signaturesHtml + notesHtml;
+
+    function simpleRegFooterTemplate(pageOfTotalStr, includeEndLine = false, includeRemarks = false) {
+        var endLine = includeEndLine ? endLineHtml : '';
+        var remarks = includeRemarks ? remarksDiv : '';
+        return `
+            <div class="repeating-footer">
+                ${remarks}
+                ${endLine}
+                ${fullEndContent}
+                <div class="reg-line"></div>
+                <p style="text-align: center; margin: 0 0 0.5mm 0;">Reg. Office: R. K. Analytical Laboratories Pvt. Ltd., Plot No. 1114, GIDC-2, Sabalpur, JUNAGADH.</p>
+                <p style="text-align: center; margin: 0 0 0.5mm 0;">Mo: 0987902937, E-mail: rklabc@yahoo.com - CIN No.: U71200GJ2002PTC041796</p>
+                <div class="page-number">
+                    <span>Issue No. 01</span>
+                    <span>Page No. <span class="current-page"></span>${pageOfTotalStr}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    var pages = [];
+
+    // Page 1: details
+    var firstPageContent = headerHtml + titleHtml + detailsHtml;
+    var firstPage = '<div class="page-content">' + firstPageContent + simpleRegFooterTemplate(pageOfTotal, false, false) + '</div>';
+    pages.push(firstPage);
+
+    var lastPageNum = 1;
+    var lastContent = firstPageContent;
+
+    // Page 2: chemical
+    if (hasChemical) {
+        lastPageNum = 2;
+        var chemicalH3 = '<h3 style="text-align: center; margin-top: 10px;">CHEMICAL ANALYSIS RESULTS</h3>';
+        var chemicalTable = buildTable(chemicalItems, chemicalSrStart, theadHtml);
+        lastContent = '<div class="print-only">' + headerHtml + '</div>' + chemicalH3 + chemicalTable;
+        var chemicalPage = '<div class="page-content" style="page-break-before: always;">' + lastContent + simpleRegFooterTemplate(pageOfTotal, false, false) + '</div>';
+        pages.push(chemicalPage);
+    }
+
+    // Page 3: fatty
+    if (hasFatty) {
+        lastPageNum = 3;
+        var fattyH3 = '<h3 style="text-align: center; margin-top: 10px;">FATTY ACID ANALYSIS RESULTS</h3>';
+        var fattyTable = buildTable(fattyItems, fattySrStart, theadHtml);
+        lastContent = '<div class="print-only">' + headerHtml + '</div>' + fattyH3 + fattyTable;
+        var fattyPage = '<div class="page-content" style="page-break-before: always;">' + lastContent + simpleRegFooterTemplate(pageOfTotal, true, remarksDiv ? true : false) + '</div>';
+        pages.push(fattyPage);
+    } else if (hasChemical) {
+        // If only chemical, update last page
+        var lastIndex = pages.length - 1;
+        var updatedLastContent = lastContent + (remarksDiv ? remarksDiv : '') + endLineHtml;
+        pages[lastIndex] = pages[lastIndex].replace(/<div class="page-content"[^>]*>(.*)<\/div>/, '<div class="page-content" style="page-break-before: always;">' + updatedLastContent + simpleRegFooterTemplate(pageOfTotal, false, false) + '</div>');
+    }
+
+    var fullReportHtml = pages.join('');
+
+    // For screen, add single footer at end - only for screen
+    var screenFooter = `
+        <div class="screen-only repeating-footer" style="display: block; position: static; margin-top: 20px;">
+            <div style="width: 100%; height: 10px; border-bottom: 1px solid #e7eaec; text-align: center; margin-top: 20px;">
+            <span style="background-color: #ffffff; padding: 0 10px;">
+                --- End of the Test Report ---
+            </span>
+        </div>
+        <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+            <div class="signature-left" style="font-weight: bold;">
+                Reviewed By<br>
+                (T.M. Vasaviya)<br>
+                Chemist
+            </div>
+            <div class="signature-right" style="font-weight: bold;">
+                Authorized By<br>
+                (Mr. Raj Vasaviya)<br>
+                (Q.M. Chemist)
+            </div>
+        </div>
+        <div style="margin-top: 20px; font-size: 11px;">
+             <b><p>WARNING: THIS IS COMPUTER GENERATED COPY OF REPORT, WE DON'T TAKE ANY KIND OF RESPONSIBILITIES IN CASE OF AFTER CHANGES OR EDITING DONE BY ANY OTHER OUTSIDER PERSON IN REPORT. IF YOU WANT ORIGINAL COPY OF REPORT, FEEL FREE TO CONTACT US.</p>
+             <p><b>NOTE:</b><br>
+            <p>Results relate to the Sample Tested Only.</p>
+            <p>Product data are provided by Customer. Laboratory is not responsible for data provided by customer, when those affects validity of test results.</p>
+            <p>Sample will be Retained & Submitted by us for a Period of 15 (Fifteen) Days only. Non-Perishable Items only. Perishable Items will be Destroyed after Completion of test.</p>
+            <p>This Report should not be Published, Advertised, Reproduced & any other Legal Action without our Special Permission in Writing from THE DIRECTOR, R.K. ANALYTICAL LABORATORIES PVT. LTD.-JUNAGAD H.</p>
+            <p>This Analysis has been performed under our superior Abilities & Our Responsibilities are Limited to Proven Negligence.</p></b>
+        </div>
+            <div class="repeating-bottom">
+            <div class="signature-line"></div>
+            <p style="text-align: center;">Reg. Office: R. K. Analytical Laboratories Pvt. Ltd., Plot No. 1114, GIDC-2, Sabalpur, JUNAGADH.</p>
+            <p style="text-align: center;">Mo: 0987902937, E-mail: rklabc@yahoo.com - CIN No.: U71200GJ2002PTC041796</p>
+            <div class="page-number" style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 10px; margin-bottom: 10px;">
+                <span>Issue No. 01</span>
+                <span>Page No. 01${pageOfTotal}</span>
+            </div>
+        </div>`;
+    fullReportHtml += screenFooter;
+
+    $('.container').html(fullReportHtml);
+}
+
+foDynamicComponentJS();
+</script>

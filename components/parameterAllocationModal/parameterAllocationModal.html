@@ -1,0 +1,73 @@
+<div class="modal inmodal fade" id="allocationModal" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Allocate Analysis Parameters</h4>
+                <small class="font-bold">Allocate test parameters to individual analysts and plan for equipment usage.</small>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Allocation By</label>
+                            <select class="select2 form-control" id="allocationByFilter">
+                                <option value="">--none--</option>
+                                <!-- <option value="Division">Division</option> -->
+                                <option value="Test">Test</option>
+                                <option value="Sample">Sample</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6"></div>
+                    <!-- <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Division</label>
+                            <select class="select2 form-control" id="divisionFilter">
+                                <option value="">--none--</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Sub-Division</label>
+                            <select class="select2 form-control" id="subDivisionFilter">
+                                <option value="">--none--</option>
+                            </select>
+                        </div>
+                    </div> -->
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Test</label>
+                            <select class="select2 form-control" id="servicesFilter">
+                                <option value="">--none--</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Sample</label>
+                            <select class="select2 form-control" id="sampleFilter">
+                                <option value="">--none--</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Assign To: Analyst</label>
+                            <select class="select2 form-control" id="analystFilterSelection">
+                                <option value="">--none--</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" id="closeAllocationModalBtn">Close</button>
+                <button type="button" class="btn btn-success" id="allocateSaveBtn">Allocate</button>
+            </div>
+        </div>
+    </div>
+</div>

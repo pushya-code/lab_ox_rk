@@ -1,0 +1,7 @@
+{
+  "name": "LabParameterItem",
+  "label": "Lab Parameter Item",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

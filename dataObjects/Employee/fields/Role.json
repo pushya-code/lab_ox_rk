@@ -1,0 +1,9 @@
+{
+  "name": "Role",
+  "label": "Role",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": "",
+  "dataObject": "Employee"
+}

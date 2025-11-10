@@ -1,0 +1,35 @@
+<div class="modal inmodal fade" id="selectSampleTestModal" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Test</h4>
+                <small class="font-bold">Define a test and test method for the Sample</small>
+            </div>
+            <div class="modal-body">
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-6"></div>
+                    <div class="col-sm-6" align="right">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-white btn-sm" id="addTestItemRowsBtn"><i class="fa fa-plus"></i> Add Tests </button>                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" >
+                        <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Test Method</th>
+                            <th>Number Of Readings</th>
+                        </tr>
+                        </thead>
+                        <tbody id="addSampleTestTable"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success btn-sm" id="saveSampleTestBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

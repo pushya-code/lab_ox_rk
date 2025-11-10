@@ -1,0 +1,11 @@
+{
+  "name": "Current Sales",
+  "label": "current_sales_aasaan",
+  "type": "standard",
+  "objectName": null,
+  "dataConditions": null,
+  "dataLogic": null,
+  "dataOrder": null,
+  "dateFilter": null,
+  "formatId": null
+}

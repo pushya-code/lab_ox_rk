@@ -1,0 +1,127 @@
+<div class="row animated fadeInRight aasaanPanel" id="newParameterItemPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Create/Update Parameter Item</h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box closeLineItemBtn"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="saveParameterItemBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="parameterObj" action="/lb/services/create_parameter_item" method="post" id="newParameterItemForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control newParameterItem" id="newParameterItem_nameInput" name="Name" required/>
+                            </div>
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select class="select2 form-control newParameterItem" name="Type">
+                                    <option value="">--none--</option>
+                                    <option value="Formula">Formula (Calculated)</option>
+                                    <option value="Entry">Entry (Manual)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings</label>
+                                <input type="number" class="form-control newParameterItem" name="NumberOfReadings" min="0"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Column Headers</label>
+                                <input type="text" class="form-control newParameterItem" name="ColumnHeaders"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Digits after Decimals</label>
+                                <input type="number" class="form-control newParameterItem" name="NumberOfDecimals" min="0"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Display As</label>
+                                <select class="select2 form-control newParameterItem" name="DisplayAs">
+                                    <option value="">--none--</option>
+                                    <option>Part Of Table</option>
+                                    <option>Independent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Depends On Parameter Item</label>
+                                <input type="text" class="form-control newParameterItem" name="DependsOn"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Group</label>
+                                <input type="text" class="form-control newParameterItem" name="ItemGroup"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Applies To</label>
+                                <select class="select2 form-control newParameterItem" name="AppliesTo">
+                                    <option value="">--none--</option>
+                                    <option value="Lab Data Sheet">Lab Data Sheet</option>
+                                    <option value="Field Data Sheet">Field Data Sheet</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit</label>
+                                <select class="select2 form-control newParameterItem" name="Unit" id="parameterItemUnitList">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Is Test Result</label>
+                                <div class="checkbox" style="margin-top: 14px; margin-bottom: auto;">
+                                    <input type="checkbox" class="form-control newParameterItem" name="TestResult"/><label></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Header Label</label>
+                                <input type="text" class="form-control newParameterItem" name="HeaderLabel"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Order</label>
+                                <input type="number" class="form-control newParameterItem" name="Sequence" min="0"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Options</label>
+                                <input type="text" class="form-control newParameterItem" name="Options">
+                            </div>
+                            <div class="form-group">
+                                <label>Depends On Parameter Item Value</label>
+                                <input type="text" class="form-control newParameterItem" name="DependsOnValue"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Type of Result</label>
+                                <select class="select2 form-control newParameterItem" name="ResultType">
+                                    <option value="">--none--</option>
+                                    <option value="Text">Text</option>
+                                    <option value="Text Area">Text Area</option>
+                                    <option value="Date & Time">Date & Time</option>
+                                </select>
+                            </div>
+                            <input type="hidden" class="form-control newParameterItem" name="Id"/>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Formula</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control newParameterItem" name="Formula"/>
+                                    <div class="input-group-btn">
+                                        <button tabindex="-1" class="btn btn-white" id="newParameterItem_addVariable" type="button" style="margin-bottom: 5px;">Add Variable</button>
+                                        <button tabindex="-1" class="btn btn-white" id="newParameterItem_calculate" type="button" style="margin-bottom: 5px;">Calculate</button>
+                                    </div>
+                                </div>
+                                <span class="help-block m-b-none" style="display: none;" id="newParameterItemFormulaError">Invalid Formula</span>
+                                <span class="help-block m-b-none" style="display: none;" id="newParameterItemFormulaSuccess">Your formula is valid!</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Procedure</label>
+                                <textarea rows="3" class="form-control newParameterItem" name="Procedure" style="border-radius: 5px;resize: none;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

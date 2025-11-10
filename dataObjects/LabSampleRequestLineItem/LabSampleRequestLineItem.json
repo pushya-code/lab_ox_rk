@@ -1,0 +1,7 @@
+{
+  "name": "LabSampleRequestLineItem",
+  "label": "Lab Sample Request LineItem",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

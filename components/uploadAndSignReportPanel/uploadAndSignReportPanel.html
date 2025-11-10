@@ -1,0 +1,55 @@
+<div class="row animated fadeInRight aasaanPanel" id="uploadAndSignReportPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Upload & e-Sign Analysis Report </h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showEditRequestOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="uploadRowShowBtn" style="display:none;"><i class="fa fa-chevron-left"></i> Step 1: Upload File </button>
+                    <button type="button" class="btn btn-white btn-sm" id="eSignRowShowBtn"><i class="fa fa-chevron-right"></i> Step 2: Add e-Signature </button>
+                    <button type="button" class="btn btn-success btn-sm" id="uploadSignBtn" style="display:none;"><i class="fa fa-check"></i> Upload & e-Sign </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <div class="row" id="uploadReportRow">
+                    <form role="form" name="lnItemObj" action="/lb/approvals/upload_report" method="post" id="uploadReportForm">
+                        <div class="col-lg-6">
+                            <div class="fileinput fileinput-new input-group" data-provides="reportInput" style="margin-top: 24px;">
+                                <div class="form-control" data-trigger="reportInput" id="reportNameText"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon btn btn-default btn-file">
+                                    <span class="fileinput-new">Select File</span>
+                                    <span class="fileinput-exists">Change</span>
+                                    <input type="file" name="File" id="reportInput">
+                                </span>
+                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="reportInput">Remove</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="row" id="eSignatureRow" style="display:none;">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>User's Name</label>
+                            <input type="text" class="form-control eSignUserName" readonly/>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" class="form-control uploadAndSignReportInput" name="location"/>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea rows="5" class="form-control uploadAndSignReportInput" name="reason" style="resize: none;"></textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" class="form-control uploadAndSignReportInput" name="type" value="Analysis Report">
+                    <input type="hidden" class="form-control uploadAndSignReportInput" name="refNumber">
+                    <input type="hidden" class="form-control uploadAndSignReportInput" name="pageUrl">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

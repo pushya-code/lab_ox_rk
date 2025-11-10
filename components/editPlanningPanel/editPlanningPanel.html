@@ -1,0 +1,136 @@
+<div class="row animated fadeInRight aasaanPanel" id="editRequestPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5><span id="editRequestTitle"></span></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showAllRequestsOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <div class="btn-group">
+                        <!-- <button data-toggle="dropdown" class="btn btn-white btn-sm btn-default dropdown-toggle" aria-expanded="false"><i class="fa fa-print"></i> Print <span class="caret"></span></button> -->
+                        <ul class="dropdown-menu">
+                            <li><a href="javascript:void(0)" id="printSampleMemoBtn"> Sample Memo </a></li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-white btn-sm" id="rejectTestingBtn"><i class="fa fa-minus-circle"></i> Reject Request </button>
+                    <button type="button" class="btn btn-white btn-sm" id="allocateBtn"><i class="fa fa-list"></i> Allocate </button>
+                    <button type="button" class="btn btn-white btn-sm" id="updateTestingBtn"><i class="fa fa-check"></i> Save </button>
+                    <button type="button" class="btn btn-success btn-sm" id="complTestingBtn"><i class="fa fa-check-double"></i> Mark Complete </button>
+                    <button type="button" class="btn btn-white btn-sm" id="recallBtn"><i class="fa fa-recycle"></i> Recall </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form action="lb/planning/save" method="post" id="updateRequestForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <!-- <div class="form-group">
+                                <label>Sample ID</label>
+                                <input type="text" class="form-control editRequestInput" name="SampleId" readonly>
+                            </div> -->
+                            <div class="form-group">
+                                <label>Customer</label>
+                                <input type="text" class="form-control editRequestInput" name="Customer.Id" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Reference #</label>
+                                <input type="text" class="form-control editRequestInput" name="ReferenceNumber" readonly>
+                            </div>
+                            <!-- <div class="form-group">
+                                <label>Planning Start Date</label>
+                                <input type="text" class="form-control datepicker editRequestInput" name="analysisStartDate" autocomplete="false">
+                            </div> -->
+                        </div>
+                        <div class="col-sm-6">
+                            <!-- <div class="form-group">
+                                <label>Sample Description</label>
+                                <input class="form-control editRequestInput" name="Description" readonly>
+                            </div> -->
+                            <div class="form-group">
+                                <label>Contact</label>
+                                <input type="text" class="form-control editRequestInput" name="Contact.Id" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Sample Received Date</label>
+                                <input type="text" class="form-control editRequestInput" name="ReceivedDate" readonly>
+                            </div>
+                            <!-- <div class="form-group">
+                                <label>Planning Completion Date</label>
+                                <input type="text" class="form-control datepicker editRequestInput" name="analysisEndDate" autocomplete="false">
+                            </div> -->
+                        </div>
+                        <!-- <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Planning Remarks</label>
+                                <input type="text" class="form-control editRequestInput" name="analysisRemarks">
+                            </div>
+                        </div> -->
+                    </div>
+                    <input type="hidden" id="editRequestId" name="Id"/>
+                    <div class="tabs-container">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a class="nav-link" data-toggle="tab" href="#tab-1" aria-expanded="true">Tests & Parameters</a></li>
+                            <li class=""><a class="nav-link" data-toggle="tab" href="#tab-2" aria-expanded="false">Samples</a></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Select Sample</label>
+                                                <select class="select2 form-control" id="sampleSelectionForParameters">
+                                                    <option value="">--none--</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6" align="right"></div>
+                                    </div>
+                                    <div class="table-responsive" id="allParametersTable" style="display: none;">
+                                        <table class="table table-bordered table-hover" >
+                                            <thead>
+                                                <tr>
+                                                    <th>Parameter</th>
+                                                    <th>Specification</th>
+                                                    <!-- <th>Division</th> -->
+                                                    <!-- <th>Sub-Division</th> -->
+                                                    <th>Equipment</th>
+                                                    <th>Analyst</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="allParametersTableBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="tab-2" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <!-- <div class="col-sm-6">
+                                            <h5>Working Standards | Impurity Samples | Placebo Samples</h5>
+                                        </div> -->
+                                        <div class="col-sm-6" align="right">
+                                            <!-- <button type="button" class="btn btn-default btn-sm labControlBtn" id="addSampleBtn"><i class="fa fa-plus "></i> Add Sample </button> -->
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-hover" >
+                                            <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Sample Id</th>
+                                                <th>Type</th>
+                                                <th>Quantity</th>
+                                                <th>Drawn By</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="allSamplesTable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

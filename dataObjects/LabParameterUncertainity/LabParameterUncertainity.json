@@ -1,0 +1,7 @@
+{
+  "name": "LabParameterUncertainity",
+  "label": "Lab Parameter Uncertainity",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

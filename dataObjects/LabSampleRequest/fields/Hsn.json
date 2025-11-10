@@ -1,0 +1,9 @@
+{
+  "name": "Hsn",
+  "label": "Hsn",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

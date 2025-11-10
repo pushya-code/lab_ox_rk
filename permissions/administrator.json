@@ -1,0 +1,8 @@
+{
+  "name": "Administrator",
+  "unique_name": "administrator",
+  "setupEnabled": null,
+  "pagePermissions": [],
+  "mobilePermissions": [],
+  "dataPermissions": []
+}

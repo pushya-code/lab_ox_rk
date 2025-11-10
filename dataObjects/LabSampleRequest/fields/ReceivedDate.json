@@ -1,0 +1,9 @@
+{
+  "name": "ReceivedDate",
+  "label": "ReceivedDate",
+  "dataType": "DateTime",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

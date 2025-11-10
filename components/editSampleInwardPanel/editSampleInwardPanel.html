@@ -1,0 +1,382 @@
+<link href="/resources/inspinia_theme/css/plugins/jasny/jasny-bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js">
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<div class="row animated fadeInRight aasaanPanel" id="editRequestPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>
+                    <span id="editRequestTitle"></span>
+                    <span class="label label" style="float: none;margin-left: 10px;" id="editRequestStatus"></span>
+                    <span id="urlDisplay" class="label label-primary" style="margin-left: 10px;float: none;"></span>
+                </h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm showAllRequestsOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="deleteRequestBtn"><i class="fa fa-trash "></i> Cancel Request </button>
+                    <div class="btn-group">
+                        <button data-toggle="dropdown" class="btn btn-white btn-sm btn-default dropdown-toggle" aria-expanded="false"><i class="fa fa-print"></i> Print <span class="caret"></span></button>
+                        <ul class="dropdown-menu" id="printBtnGroup"></ul>
+                    </div>
+                    <button type="button" class="btn btn-danger btn-outline btn-sm labControlBtn" id="hardDeleteRequestBtn" style="display:none;"><i class="fa fa-trash "></i> Delete Request </button>
+                    <button type="button" class="btn btn-white btn-sm labControlBtn updateSampleRequestBtn" style="display:none;"><i class="fa fa-check"></i> Save </button>
+                    <button type="button" class="btn btn-white btn-sm labControlBtn labSampleEditBtn" style="display:none;"><i class="fa fa-pencil"></i> Edit </button>
+                    <!-- <button type="button" class="btn btn-white btn-sm labControlBtn" id="auditTrailBtn" style="display:none;"><i class="fa fa-list-ul"></i> Audit Trail </button> -->
+                    <button type="button" class="btn btn-white btn-sm labControlBtn" id="sendToQcBtn" style="display:none;"><i class="fa fa-check-double"></i> Send to QC </button>
+                    <!-- <button type="button" class="btn btn-white btn-sm labControlBtn" id="sendToQcAgainBtn" style="display:none;"><i class="fa fa-check-square-o"></i> Send to QC Again</button> -->
+                    <button type="button" class="btn btn-white btn-sm labControlBtn" id="printAnalysisReportBtn"style="display:none;"><i class="fa fa-print"></i> Print Analysis Report </button>
+                    <button type="button" class="btn btn-white btn-sm labControlBtn" id="emailAnalysisReportBtn" style="display:none;"><i class="fa fa-send"></i> Email Analysis Report </button>
+                    <div class="btn-group">
+                        <button data-toggle="dropdown" class="btn btn-default dropdown-toggle" aria-expanded="false" style="display:none;">
+                            <i class="fa fa-toggle-right"></i> Create <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="javascript:void(0)" id="createInvoiceBtn"> Invoice </a></li>
+                            <li><a href="javascript:void(0)" id="createProformaInvoiceBtn"> Proforma Invoice </a></li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn btn-white btn-sm" id="printGenerateULRBtn" style="display:none;"><i class="fa fa-lock"></i> Generate ULR </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="editRequestObj" action="/lb/update_json" method="post" id="editRequestForm">
+                    <div class="row" id="layoutRenderer_editForm">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Sample Group</label>
+                                <select class="select2 form-control editRecordInput" name="SampleType" id="editRequestSampleTypeSelect" disabled>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Customer</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control serviceSelectInput2" id="editRequestAccountInput" autocomplete="false" required readonly/>
+                                <input type="hidden" name="Customer.Id" class="selectSearchInputAutoCompleteId editRecordInput" id="editCustomerIdField"  required readonly/>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Contact</label>
+                                <select class="select2 form-control editRecordInput" name="Contact.Id" id="editRequestContactInput" disabled>
+                                    <option value="">--none--</option>
+                                </select>
+                                <input type="hidden" id="contactId2">
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-6 editRequestField">
+                            <div class="form-group">
+                                <label>Request Options</label>
+                                <select class="select2 form-control" name="Options">
+                                    <option value="">--none--</option>
+                                    <option value="show_permissible_limits">Show Permissible Limits</option>
+                                </select>
+                            </div>
+                        </div> -->
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Created</label>
+                                <input class="form-control inputNonEdit alwaysReadOnly" id="createdDateInput" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Last Modified</label>
+                                <input class="form-control inputNonEdit alwaysReadOnly" id="modifiedDateInput" readonly>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editRequestId" name="Id"/>
+                    </div>
+                </form>
+                <hr>
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class=""><a data-toggle="tab" href="#samples" aria-expanded="false">Samples</a></li>
+                        <li class="active"><a data-toggle="tab" href="#parameters" aria-expanded="true">Test Parameters</a></li>
+                        <!-- <li class=""><a data-toggle="tab" href="#fieldData" aria-expanded="false">Field Data Sheets</a></li> -->
+                        <!-- <li class="" id="analysisWitnessTab" style="display: none;"><a data-toggle="tab" href="#analysisWitness" aria-expanded="false">Analysis Witnesses</a></li> -->
+                        <!-- <li class="" id="transformerCoresTab" style="display: none;"><a data-toggle="tab" href="#transformerCores" aria-expanded="false">Cores & Ratios</a></li> -->
+                        <li class="" id="documentUploaded"><a data-toggle="tab" href="#documents" aria-expanded="false">Documents</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="samples" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="addSampleBtn"><i class="fa fa-plus "></i> Add Sample </button>
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="editSamplesBtn"><i class="fa fa-pencil-square-o "></i> Edit Samples </button>
+                                            <button type="button" class="btn btn-warning btn-sm" id="editSaveSamplesBtn" style="display: none;"><i class="fa fa-check-square-o "></i> Save Samples </button>
+                                            <!-- <button type="button" class="btn btn-white btn-sm statusControlBtn" id="addSampleImageBtn"><i class="fa fa-upload "></i> Sample Image </button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead id="allSamplesTableHeader"></thead>
+                                        <tbody id="allSamplesTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="parameters" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Select Sample</label>
+                                            <select class="select2 form-control" id="sampleSelectionForParameters">
+                                                <option value="">--none--</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6" align="right" style="padding-top: 25px;">
+                                        <div class="btn-group">
+                                            <button data-toggle="dropdown" class="btn btn-white btn-sm btn-default dropdown-toggle statusControlBtn" id="addParametersBtn" aria-expanded="false" ><i class="fa fa-plus"></i> Add <span class="caret"></span></button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="javascript:void(0)" id="addTestsBtn"> Add Tests </a></li>
+                                                <li><a href="javascript:void(0)" id="addServiceBtn"> Add Multiple Parameters </a></li>
+                                                <li><a href="javascript:void(0)" id="addParameterBtn"> Add Single Parameter </a></li>
+                                            </ul>
+                                            <!-- <button type="button" class="btn btn-white btn-sm statusControlBtn" id="selectParametersBtn" style="border-radius: 3px;"><i class="fa fa-plus "></i> Select Parameters </button> -->
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="customParametersBtn"style="margin-left:4px;border-radius: 3px;"><i class="fa fa-plus "></i> Custom Parameters </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive" >
+                                    <table class="table table-bordered table-hover" id="allParametersTable" style="display: none;">
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Parameter</th>
+                                            <th>Unit</th>
+                                            <th>Test Method</th>
+                                            <th>Specification</th>
+                                            <th>Number Of Readings</th>
+                                            <th>Remarks</th>
+                                            <th>Price (per sample)</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="allParametersTableBody"></tbody>
+                                    </table>
+                                </div>
+                                <!-- <div class="row" style="padding-bottom: 10px;">
+                                        <div class="col-sm-12" align="right" id="requestTotal"></div>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div id="fieldData" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Select Sample</label>
+                                            <select class="select2 form-control" id="sampleSelectionForFieldData">
+                                                <option value="">--none--</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6" align="right" style="padding-top: 25px;">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-default btn-sm statusControlBtn" id="saveFieldParametersBtn"><i class="fa fa-check-square-o"></i> Save Parameters </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive" >
+                                    <table class="table table-bordered table-hover" id="allFieldDataTable" style="display: none;">
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Parameter</th>
+                                            <th>Unit</th>
+                                            <th>Test Method</th>
+                                            <th>Readings</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="allFieldDataTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="analysisWitness" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="addWitnessItemRowsBtn" disabled><i class="fa fa-plus"></i> Add Witnesses </button>
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="editWitnessItemRowsBtn"><i class="fa fa-pencil-square-o"></i> Edit Witnesses </button>
+                                            <button type="button" class="btn btn-warning btn-sm" id="saveWitnessItemRowsBtn" style="display: none;"><i class="fa fa-check-square-o"></i> Save Witnesses </button>
+                                            <button type="button" class="btn btn-danger btn-sm statusControlBtn" id="deleteWitnessItemBtn"><i class="fa fa-trash"></i> Delete Witnesses </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>First Name</th>
+                                            <th>Last Name</th>
+                                            <th>Designation</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="allAnalysisWitnessTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="transformerCores" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-white btn-sm statusControlBtn" id="addCoresItemRowsBtn"><i class="fa fa-plus"></i> Add Cores </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Name</th>
+                                            <th>Rated Burden</th>
+                                            <th>Accuracy Class</th>
+                                            <th>Average Load Factor</th>
+                                            <th>Min Knee Point Voltage</th>
+                                            <th>Max Iext</th>
+                                            <th>Max Rct</th>
+                                            <th>Adopted Ratio</th>
+                                            <th>Sample</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="allTransformerCoresTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="documents" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                        <tr>
+                                            <th></th>
+                                            <th>Document Name</th>
+                                            <th>Document Size</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="allDocumentsTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="auditTrailModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Audit Trail</h4>
+                <small class="font-bold">View all the changes done to this Request.</small>
+            </div>
+            <div class="modal-body">
+                <table class="footable table table-stripped toggle-arrow-tiny" >
+                    <thead>
+                    <tr>
+                        <th>Date/Time</th>
+                        <th>Employee</th>
+                        <th>Description</th>
+                    </tr>
+                    </thead>
+                    <tbody id="auditTrailModalTable"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-white" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="sendEmailModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <form role="form" name="email_modal_obj">
+                        <div class="mail-body">
+                            <div class="form-group row"><label class="col-sm-2 col-form-label">To:</label>
+                                <div class="col-sm-10"><input type="text" class="form-control emailModalInput" id="emailModalToAddress" name="toAddress" value="" /></div>
+                            </div>
+                            <div class="form-group row"><label class="col-sm-2 col-form-label">Subject:</label>
+                                <div class="col-sm-10"><input type="text" class="form-control emailModalInput" name="subject" value="Analysis Report" /></div>
+                            </div>
+                        </div>
+                        <div class="mail-text h-200">
+                            <textarea class="form-control emailModalInput" rows="10" name="textBody" style="resize: none;">Your document is attached here.</textarea>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="mail-body text-left col-lg-6">
+                                <i class="fa fa-file-pdf-o" style="font-size: 30px;"></i> Analysis Report.pdf
+                            </div>
+                            <div class="mail-body text-right tooltip-demo col-lg-6">
+                                <a href="javascript:void(0)" class="btn btn-white" data-toggle="tooltip" data-placement="top" title="Discard email" data-dismiss="modal"> Discard </a>
+                                <a href="javascript:void(0)" class="btn btn-success" data-toggle="tooltip" data-placement="top" title="Send" id="emailModalSendBtn"> Send </a>
+                            </div>
+                        </div>
+                        <input type="hidden" id="emailModalFileName" value="Analysis Report.pdf" />
+                        <input type="hidden" id="emailModalAttachmentPath" value="" />
+                        <input type="hidden" id="emailModalUploadPath" value=""/>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row animated fadeInRight aasaanPanel" id="sampleImagePanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Upload Sample Image </h5>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="lnItemObj" action="/lb/create_service_items" method="post">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Sample</label>
+                                <select class="select2 form-control" name="SampleId" id="sampleSelectImagePanel" required>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput" style="margin-top: 24px;">
+                                <div class="form-control" data-trigger="fileinput" id="fileNameText"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon btn btn-default btn-file"><span class="fileinput-new">Select File</span><span class="fileinput-exists">Change</span><input type="file" name="File" id="fileInput"></span>
+                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Remove</a>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <button type="button" class="btn btn-white btn-sm close-box showRequestOnCancel"><i class="fa fa-times"></i> Cancel </button>
+                            <button type="button" class="btn btn-success btn-sm" id="processBtn"><i class="fa fa-upload"></i> Upload </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+{
+  "name": "LabService",
+  "label": "Lab Service",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

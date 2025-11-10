@@ -1,0 +1,207 @@
+<div class="row animated fadeInRight aasaanPanel" id="editTestParameterPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Update  <small>Parameter</small></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showTestOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="deleteParameterBtn"><i class="fa fa-trash"></i> Delete </button>
+                    <button type="button" class="btn btn-white btn-sm recordEditBtn"><i class="fa fa-pencil"></i> Edit </button>
+                    <button type="button" class="btn btn-white btn-sm" id="editParameterSaveBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="parameterObj" action="/lb/services/update_parameter_json" method="post" id="editParameterForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control editParameterInput" name="Name" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Specification</label>
+                                <input type="text" class="form-control editParameterInput" name="Specification" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Charge</label>
+                                <input type="number" class="form-control editParameterInput" name="Price" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Permissible Limit (min.)</label>
+                                <input type="number" class="form-control editParameterInput" name="MinLimit" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Division</label>
+                                <select class="select2 form-control editParameterInput" name="Division" id="editDivisionList" disabled>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Group</label>
+                                <input type="text" class="form-control editParameterInput" name="ParameterGroup" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Assign Analyst</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control editParameterInput selectSearchInputAutoComplete" readonly/>
+                                <input type="hidden" name="Analyst.Id" class="selectSearchInputAutoCompleteId editParameterInput" aria-description="search/employee" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Equipments To Be Used</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control editParameterInput selectSearchInputAutoComplete" readonly/>
+                                <input type="hidden" name="Equipments" class="selectSearchInputAutoCompleteId editParameterInput" aria-description="search/equipment" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Default Values</label>
+                                <input type="text" class="form-control editParameterInput" name="DefaultValues" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Visibility</label>
+                                <select class="select2 form-control editParameterInput" multiple="multiple" name="Visibility" disabled>
+                                    <option value="">--none--</option>
+                                    <option value="analysis_report">Analysis Report</option>
+                                    <option value="job_card">Job Card</option>
+                                    <option value="observation_sheet">Observation Sheet</option>
+                                    <option value="quote">Quote</option>
+                                    <option value="invoice">Invoice</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Performed At</label>
+                                <select class="select2 form-control editParameterInput" Name="Type" disabled>
+                                    <option value="">--none--</option>
+                                    <option value="Laboratory">Laboratory</option>
+                                    <option value="Field">Field</option>
+                                    <option value="Lab And Field">Lab And Field</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control editParameterInput" name="Description" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit</label>
+                                <select class="select2 form-control editParameterInput" name="Unit" id="editUnitList" disabled>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Permissible Limit (max.)</label>
+                                <input type="number" class="form-control editParameterInput" name="MaxLimit" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Sub-Division</label>
+                                <select class="select2 form-control editParameterInput" name="SubDivision" id="editSubDivisionList" disabled>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Digits After Decimal</label>
+                                <input type="number" class="form-control editParameterInput" name="NumberOfDecimals" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings (Per Sample)</label>
+                                <input type="number" class="form-control editParameterInput" name="NumberOfReadings" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings (Raw Data Sheet)</label>
+                                <input type="number" class="form-control editParameterInput" name="RawDataReadings" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Display Sequence / Order</label>
+                                <input type="number" class="form-control editParameterInput" name="Sequence" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Options</label>
+                                <input type="text" class="form-control editParameterInput" name="Options" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Formula</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control editParameterInput" name="Formula" readonly>
+                                    <div class="input-group-btn">
+                                        <button tabindex="-1" class="btn btn-white" id="editParameter_addVariable" type="button" style="margin-bottom: 5px;">Add Variable</button>
+                                        <button tabindex="-1" class="btn btn-white" id="editParameter_calculate" type="button" style="margin-bottom: 5px;">Calculate</button>
+                                    </div>
+                                </div>
+                                <span class="help-block m-b-none" style="display: none;" id="editParameterFormulaError">Invalid Formula</span>
+                                <span class="help-block m-b-none" style="display: none;" id="editParameterItemSuccess">Your formula is valid!</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editParameterId" name="Id"/>
+                        <input type="hidden" class="editParameterInput" name="Service.Id"/>
+                    </div>
+                </form>
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">Parameter Items / Formulae</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-white btn-sm" id="newParameterItemBtn"><i class="fa fa-plus "></i> Add Item </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Name</th>
+                                                <th>Order</th>
+                                                <th>Type</th>
+                                                <th>Applies To</th>
+                                                <th>Number Of Readings</th>
+                                                <th>Formula</th>
+                                                <th>Is Test Result</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="allParameterItemTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="formulaVariableModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Formula Variable</h4>
+                <small class="font-bold">Add a variable to be evaluated as part of the formula</small>
+            </div>
+            <div class="modal-body" style="padding: 20px 15px 20px 15px;">
+                <div class="wrapper wrapper-content animated fadeInRight">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Number</th>
+                                        <th>Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="formulaVariableTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

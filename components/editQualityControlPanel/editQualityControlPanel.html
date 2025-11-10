@@ -1,0 +1,236 @@
+<link href="/resources/inspinia_theme/css/plugins/jasny/jasny-bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js" integrity="sha512-PbOEC/cOHBQKshG/XgYoI+kff08IraowCgPlDT8NL91+ZPaeuvWVtC7jYTDua9Kow5QTpX+EMIM0RBKAA2Hsmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/browser-image-compression/dist/browser-image-compression.js"></script>
+<style>
+    .fileinput-filename {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+    .fileinput .form-control {
+        display: inline-block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .fileinput {
+        overflow: hidden;
+    }
+</style>
+<div class="row animated fadeInRight aasaanPanel" id="csvUploadPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-content">
+                <form action="/lb/testing/import_readings" method="post" enctype="multipart/form-data" id="csvFileForm">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <p>Select CSV File</p>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput" id="csvFileNameText"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon btn btn-default btn-file"><span class="fileinput-new">Select file</span><span class="fileinput-exists">Change</span><input type="file" name="File" id="csvFileInput"></span>
+                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 1rem;">
+                        <div class="col-lg-6">
+                            <button type="button" class="btn btn-success" id="processCsvBtn"><i class="fa fa-gear"></i> Process Now </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row animated fadeInRight aasaanPanel" id="editQualityControlPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5><span id="editRequestTitle"></span></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showAllRequestsOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="evaluationQuestionsBtn" style="display: none;"><i class="fa fa-search"></i> Evaluation Form </button>
+                    <button type="button" class="btn btn-white btn-sm" id="rejectTestingBtn"><i class="fa fa-backward"></i> Reject Sample </button>
+                    <!-- <button type="button" class="btn btn-white btn-sm" id="importReadingsBtn"><i class="fa fa-upload"></i> Import Readings </button> -->
+                    <!-- <button type="button" class="btn btn-white btn-sm" id="printTestingBtn"><i class="fa fa-print"></i> Print Analysis Report</button> -->
+                    <button type="button" class="btn btn-white btn-sm" id="updateTestingBtn"><i class="fa fa-check"></i> Save </button>
+                    <button type="button" class="btn btn-success btn-sm" id="complTestingBtn"><i class="fa fa-check-double"></i> Mark QC Complete </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Reference #</label>
+                            <input type="text" class="form-control editRequestInput" name="ReferenceNumber" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Sample Received Date</label>
+                            <input type="text" class="form-control editRequestInput" name="ReceivedDate" readonly>
+                        </div>
+                    </div>
+                </div>
+                <form id="updateRequestForm" action="/lb/update_json" method="post">
+                    <div class="row" id="layoutRenderer_editForm">
+                    </div>
+                    <input type="hidden" id="editRequestId" name="Id"/>
+                </form>
+                <hr class="approvalRemarkPanel" style="display: none;">
+                <div class="panel panel-warning approvalRemarkPanel" style="display: none;">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" class="">Review Comments</a>
+                        </h5>
+                    </div>
+                    <div id="collapseOne" class="panel-collapse collapse in" aria-expanded="true">
+                        <div class="panel-body" id="approvalRemarkText"></div>
+                    </div>
+                </div>
+                <div class="panel panel-warning approvalRemarksPanel" style="display: none; margin-bottom: 20px;">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">
+                            <a data-toggle="collapse" data-target="#approvalRemarksCollapse" aria-expanded="true" class="" style="color: #676a6c;">
+                                <i class="fa fa-exclamation-triangle" style="color: #676a6c;"></i> Remarks
+                            </a>
+                        </h5>
+                    </div>
+                    <div id="approvalRemarksCollapse" class="panel-collapse collapse in" aria-expanded="true">
+                        <div class="panel-body" id="approvalRemarksText"></div>
+                    </div>
+                </div>
+                <hr>
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">Test Parameters</a></li>
+                        <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false" id="uploadImagesTab">Upload Images</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label>Select Sample</label>
+                                                <select class="select2 form-control" id="sampleSelectionForParameters">
+                                                    <option value="">--none--</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6" align="right"></div>
+                                    </div>
+                                <div class="table-responsive" id="allParametersTable" style="display: none;">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                            <tr>
+                                                <!-- <th>Sample Name</th> -->
+                                                <th>Parameter</th>
+                                                <th>Specification / Limits</th>
+                                                <th>Test Method</th>
+                                                <th style="display: none;" id="equipmentSelection">Equipment</th>
+                                                <th>Test Result</th>
+                                                <th>Unit</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="allParametersTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tab-2" class="tab-pane">
+                            <div class="panel-body">
+                                <form role="form" name="lnItemObj" id="fileForm" action="/lb/testing/post_test_image" method="post">
+                                    <div class="row">
+                                        <div class="col-lg-3">
+                                            <label>&nbsp;</label>
+                                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                                <div class="form-control" data-trigger="fileinput" id="fileNameText">
+                                                    <i class="glyphicon glyphicon-file fileinput-exists"></i> 
+                                                    <span class="fileinput-filename"></span>
+                                                </div>
+                                                <span class="input-group-addon btn btn-default btn-file">
+                                                    <span class="fileinput-new">Select File</span>
+                                                    <span class="fileinput-exists">Change</span>
+                                                    <input type="file" name="File" id="fileInput" accept="image/*">
+                                                </span>
+                                                <a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">Remove</a>
+                                            </div>
+                                            <div id="changeWarningService" style="display: none; color: red; margin: 2px;">Please select only image files (JPEG, PNG, GIF, WebP, BMP)</div>
+                                        </div>                                  
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <label>Select Sample</label>
+                                                <select class="select2 form-control sampleSelectionForParameters" id="sampleSelectionForUpload"></select>
+                                            </div>
+                                        </div>                                  
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <label>Select Test</label>
+                                                <select class="select2 form-control testSelectionForUpload">
+                                                    <option value="">--none--</option>
+                                                </select>
+                                            </div>
+                                        </div>                                    
+                                        <div class="col-lg-2">
+                                            <div class="form-group">
+                                                <label>Select Parameters</label>
+                                                <select class="select2 form-control parameterSelectionForUpload">
+                                                    <option value="">--none--</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="col-lg-3" style="padding-left: 0;">
+                                            <label style="display: block;">&nbsp;</label>
+                                            <button type="button" class="btn btn-success" id="processBtn"><i class="fa fa-upload"></i> Upload </button>
+                                        </div>                                  
+                                        <div class="col-lg-12">
+                                            <table class="table table-bordered table-hover" style="margin-top: 15px;">
+                                                <thead>
+                                                <tr>
+                                                    <th></th>
+                                                    <th>File Name</th>
+                                                    <th>Sample Id & Test & Parameter</th>
+                                                    <th>Size</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody id="allDocumentsTable"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row animated fadeInRight aasaanPanel" id="rawDataSheetPanel" style="display: none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Raw Data Sheet <span id="rawDataSheetTitle"></span></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box rawDataSheetCancelBtn"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-success btn-sm" id="rawDataSheetSaveBtn"><i class="fa fa-check-double"></i> Save Raw Data </button>
+                </div>
+            </div>
+            <div class="ibox-content m-b-sm border-bottom">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <form role="form" name="newParameterItemReading" action="" method="post">
+                            <div class="row" id="rawDataSheetInputContainer"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

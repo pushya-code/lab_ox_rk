@@ -1,0 +1,7 @@
+{
+  "name": "Employee",
+  "label": "Employee",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

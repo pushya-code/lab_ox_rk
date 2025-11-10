@@ -1,0 +1,9 @@
+{
+  "name": "ManufacturingDate",
+  "label": "ManufacturingDate",
+  "dataType": "DateTime",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSample"
+}

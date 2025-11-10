@@ -1,0 +1,9 @@
+{
+  "name": "SampleId",
+  "label": "SampleId",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": "{cy}{sm}{cd}{000}",
+  "dataObject": "LabSample"
+}

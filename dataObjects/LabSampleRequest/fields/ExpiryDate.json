@@ -1,0 +1,9 @@
+{
+  "name": "ExpiryDate",
+  "label": "ExpiryDate",
+  "dataType": "DateTime",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

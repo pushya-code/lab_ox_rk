@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Report for Differential Protection Relay</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            flex-grow: 1;
+            padding-bottom: 100px;
+        }
+
+        .footer-table {
+            width: 100%;
+            background: white;
+            border-top: 1px solid black;
+        }
+
+        @media print {
+            .container {
+                min-height: auto;
+            }
+
+            .content {
+                padding-bottom: 0;
+            }
+
+            .footer-table {
+                width: 100%;
+                background: white;
+                border-top: 1px solid black;
+                page-break-before: auto;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        .inputSlot {
+            border: 1px solid black;
+            vertical-align: middle;
+            line-height: 1.42857;
+            padding: 4px;
+            text-align: center;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .bottomBorderThis {
+            border-bottom: 1px solid black;
+        }
+
+        .rightBorder {
+            border-right: 1px solid black;
+        }
+
+        .leftBorder {
+            border-left: 1px solid black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 16px;
+            text-align: left;
+            margin: 10px 0;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        h4 {
+            font-size: 14px;
+            text-align: left;
+            margin: 10px 0;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        th {
+            font-weight: bold;
+        }
+
+        td {
+            font-weight: normal;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <div class="container" id="content"></div>
+    <script>
+        function foDynamicComponentJS() {
+            function getDate(dateStr) {
+                if (!dateStr) return '';
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return '';
+                return date.toLocaleDateString('en-GB');
+            }
+
+            function hasValidReadings(test) {
+                return test.lineItems.some(li => li.readings && li.readings.length > 0 && li.readings.some(r => {
+                    if (!r.value || r.value.trim() === '') return false;
+                    const vals = r.value.split(';').map(v => v.trim()).filter(v => v !== '');
+                    return vals.some(v => {
+                        const num = parseFloat(v);
+                        return !isNaN(num) && num >= 0;
+                    });
+                }));
+            }
+
+            let htmlContent = '';
+            let pageNo = 1;
+
+            function getHeader(currentPageNo, totalPages) {
+                return `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="text-align: center; width: 20%;">
+                                <img alt="image" class="img-aasaanlogo" src="{logoUrl}" style="width: 125px;">
+                            </td>
+                            <td style="text-align: center; width: 80%;">
+                                <span style="font-size: 20px;">Yathva Energy Solutions Private Limited</span><br>
+                                H.O: 4th Floor, H.No. 2-1-53/4, Ellammabanda, Opp. KPHP., Kukatpally-Hyd<br>
+                                B.O: Plot No.29, 10th Cross, Bhairava Nagar, Behind JNTU, Anantapuram -AP<br>
+                                Email ID: testlab@yathvaenergy.com, Phone No: 998991192.
+                            </td>
+                        </tr>
+                    </table>
+                    <h3 style="text-align: center;">TEST REPORT FOR DIFFERENTIAL PROTECTION RELAY</h3>
+                    <h4 style="text-align: right;">Page ${currentPageNo} of ${totalPages}</h4>
+                `;
+            }
+
+            const footers = (() => {
+                const witnesses = labRequestObj?.witnesses || [];
+                const sortedWitnesses = witnesses.sort((a, b) => {
+                    const nameA = `${a.firstName || a.FirstName || ''} ${a.lastName || a.LastName || ''}`.toLowerCase();
+                    const nameB = `${b.firstName || b.FirstName || ''} ${b.lastName || b.LastName || ''}`.toLowerCase();
+                    return nameB.localeCompare(nameA);
+                });
+
+                let analystName = '';
+                for (const sample of labRequestObj.requestSampleList || []) {
+                    for (const test of sample.requestTests || []) {
+                        if (test.lineItems?.[0]?.analystName) {
+                            analystName = test.lineItems[0].analystName;
+                            break;
+                        }
+                    }
+                    if (analystName) break;
+                }
+
+                let footerContent = `
+                    <div class="footer-table">
+                    <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
+                        <tr>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">Tested by</td>
+                        ${sortedWitnesses.length > 0 ? sortedWitnesses.map(() =>
+                            '<td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">Witnessed by</td>'
+                        ).join('') : ''}
+                        </tr>
+                        <tr>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">YESPL</td>
+                        ${sortedWitnesses.map(w =>
+                            `<td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${(w.firstName || w.FirstName || '')} ${(w.lastName || w.LastName || '')}</td>`
+                        ).join('')}
+                        </tr>
+                        <tr>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${analystName || ''}</td>
+                        ${sortedWitnesses.map(w =>
+                            `<td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${w.designation || w.Designation || ''}</td>`
+                        ).join('')}
+                        </tr>
+                        <tr>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">-</td>
+                        ${sortedWitnesses.map(w =>
+                            `<td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${w.location || w.Location || ''}</td>`
+                        ).join('')}
+                        </tr>
+                    </table>
+                    </div>
+                `;
+                return footerContent;
+            })();
+
+            // First page: Customer Details, Details of Relay under testing, Test Kit Details
+            htmlContent += getHeader(pageNo, '{TotalpageNo}');
+            htmlContent += `
+                <h4>Customer Details:</h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 25%;" class="inputSlot bottomBorderThis rightBorder leftBorder">Company Name</td>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.customerName || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">Address</td>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.customerBillingStreet || '-'} ${labRequestObj.customerBillingStreet2 || ''}, ${labRequestObj.customerBillingCity || '-'}, ${labRequestObj.customerBillingState || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">Test Location</td>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList?.[0]?.location?.trim() || '-'}</td>
+                    </tr>
+                    <tr>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">Test Date</td>
+                        <td class="inputSlot bottomBorderThis rightBorder leftBorder">${getDate(labRequestObj.expiryDate) || '-'}</td>
+                    </tr>
+                </table>
+                <h4>Details of Relay under testing:</h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder" style="width:50%;">Make</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0]?.field2 || '-'}</td></tr>
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder">Relay type</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0]?.field3 || '-'}</td></tr>
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder">Model</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0]?.field4 || '-'}</td></tr>
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder">Serial Number</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0].field1 || '-'}</td></tr>
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder">CT Ratio</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0]?.field5 || '-'}</td></tr>
+                    <tr><td class="inputSlot bottomBorderThis rightBorder leftBorder">PT Ratio</td><td class="inputSlot bottomBorderThis rightBorder leftBorder">${labRequestObj.requestSampleList[0]?.name || '-'}</td></tr>
+                </table>
+                <h4>Test Kit Details:</h4>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <th class="inputSlot bottomBorderThis rightBorder leftBorder">Sr No.</th>
+                        <th style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">Serial No</th>
+                        <th class="inputSlot bottomBorderThis rightBorder leftBorder">Equipment Name</th>
+                        <th class="inputSlot bottomBorderThis rightBorder leftBorder">Make</th>
+                        <th class="inputSlot bottomBorderThis rightBorder leftBorder">Valid upto</th>
+                    </tr>`;
+            let uniqueEquipment = new Set();
+            let equipmentArray = [];
+            let serialNumber = 1;
+            $.each(labRequestObj.requestSampleList, function (sampleIndex, sample) {
+                $.each(sample.requestTests, function (testIndex, test) {
+                    $.each(test.lineItems, function (lineItemIndex, lineItem) {
+                        if (lineItem.equipmentList && lineItem.equipmentList.length > 0) {
+                            $.each(lineItem.equipmentList, function (equipmentIndex, equipment) {
+                                if (!uniqueEquipment.has(equipment.Id)) {
+                                    uniqueEquipment.add(equipment.Id);
+                                    equipmentArray.push(equipment);
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+            $.each(equipmentArray, function (index, equipment) {
+                let validUpto = "";
+                if (equipment.CalibrationDueDate || equipment.calibrationDueDate) {
+                    let dueDate = equipment.CalibrationDueDate || equipment.calibrationDueDate;
+                    validUpto = getDate(dueDate);
+                }
+                htmlContent += `
+                    <tr>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${serialNumber++}</td>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${equipment.serialNumber || equipment.SerialNumber || ''}</td>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${equipment.Name || equipment.name || ''}</td>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${equipment.Make || equipment.make || ''}</td>
+                        <td style="text-align: center;" class="inputSlot bottomBorderThis rightBorder leftBorder">${validUpto}</td>
+                    </tr>`;
+            });
+            htmlContent += `</table>`;
+            htmlContent += `${footers}<div class="page-break"></div>`;
+            pageNo++;
+
+            const testsToShow = labRequestObj.requestSampleList[0]?.requestTests?.filter(t => t.name === "Test Results DIFFERENTIAL PROTECTION RELAY" || hasValidReadings(t)) || [];
+            let testNo = 1;
+            let lastTestTitle = '';
+            for (let i = 0; i < testsToShow.length; i++) {
+                const test = testsToShow[i];
+                if (i > 0) {
+                    htmlContent += '<div class="page-break"></div>';
+                }
+                htmlContent += getHeader(pageNo, '{TotalpageNo}');
+                pageNo++;
+                let title = test.name.replace(' DIFFERENTIAL PROTECTION RELAY', '');
+                if (test.name.includes('Stability Test')) {
+                    if (i === 0 || !testsToShow[i - 1].name.includes('Stability Test')) {
+                        htmlContent += `<h3>${testNo}. Stability Test</h3>`;
+                        testNo++;
+                    }
+                    const sub = title.includes('Instability') ? 'Instability Condition:' : 'Stability Condition:';
+                    htmlContent += `<h4>${sub}</h4>`;
+                } else if (test.name.includes('Harmonics Test')) {
+                    if (i === 0 || !testsToShow[i - 1].name.includes('Harmonics Test')) {
+                        htmlContent += `<h3>${testNo}. Harmonics Test</h3>`;
+                        testNo++;
+                    }
+                    const sub = title.includes('2H') ? '2H :' : '5H :';
+                    htmlContent += `<h4>${sub}</h4>`;
+                } else {
+                    htmlContent += `<h3>${testNo}. ${title}</h3>`;
+                    testNo++;
+                }
+                lastTestTitle = title;
+
+                let testContent = '';
+                if (test.name === 'Current Measurements DIFFERENTIAL PROTECTION RELAY' || test.name === 'Voltage Measurements DIFFERENTIAL PROTECTION RELAY' || test.name === 'Pick up Test DIFFERENTIAL PROTECTION RELAY') {
+                    let maxReadings = 0;
+                    let extractedReadings = [];
+                    $.each(test.lineItems, function (idx, item) {
+                        let readingValues = [];
+                        $.each(item.readings || [], function (rIndex, reading) {
+                            let splitValues = (reading.value || '').split(';');
+                            readingValues.push(...splitValues);
+                        });
+                        extractedReadings.push(readingValues);
+                        maxReadings = Math.max(maxReadings, readingValues.length);
+                    });
+                    let tableHtml = '';
+                    let remarksColspan = 0;
+                    if (test.name === 'Current Measurements DIFFERENTIAL PROTECTION RELAY') {
+                        tableHtml = `
+                            <table style="text-align: center">
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="3">Phase</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="4">HV Side</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="4">LV Side</td>
+                                </tr>
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Applied</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Measured</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Applied</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Measured</td>
+                                </tr>
+                                <tr>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                </tr>`;
+                        remarksColspan = 8;
+                    } else if (test.name === 'Voltage Measurements DIFFERENTIAL PROTECTION RELAY') {
+                        tableHtml = `
+                            <table style="text-align: center">
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder">Phase - Neutral</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Applied</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Measured</td>
+                                </tr>
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis leftBorder"></td>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Voltage (V)</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Voltage (kV)</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                </tr>`;
+                        remarksColspan = 4;
+                    } else if (test.name === 'Pick up Test DIFFERENTIAL PROTECTION RELAY') {
+                        tableHtml = `
+                            <table style="text-align: center">
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder">Phase</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">HV Side</td>
+                                    <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">LV Side</td>
+                                </tr>
+                                <tr>
+                                    <td class="inputSlot bottomBorderThis leftBorder"></td>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Actual Pickup Current (A)</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Operational Pickup Current (A)</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Actual Pickup Current (A)</th>
+                                    <th class="inputSlot bottomBorderThis rightBorder leftBorder">Operational Pickup Current (A)</th>
+                                </tr>`;
+                        remarksColspan = 4;
+                    }
+                    for (let readingIndex = 0; readingIndex < maxReadings; readingIndex++) {
+                        tableHtml += "<tr>";
+                        $.each(extractedReadings, function (idx, readingArray) {
+                            let val = readingArray[readingIndex] ? readingArray[readingIndex].trim() : '';
+                            tableHtml += `<td class="inputSlot bottomBorderThis rightBorder leftBorder">${val}</td>`;
+                        });
+                        tableHtml += "</tr>";
+                    }
+                    tableHtml += `
+                        <tr>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder">Remarks</td>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="${remarksColspan}" style="text-align: left;">${test.lineItems[0]?.remarks || ''}</td>
+                        </tr>
+                        </table>`;
+                    testContent += tableHtml;
+                } else if (test.name === 'Relay Settings DIFFERENTIAL PROTECTION RELAY') {
+                    testContent += `
+                        <table style="width: 100%; border-collapse: collapse;">`;
+                    $.each(test.lineItems, function (index2, value2) {
+                        let val = value2.readings?.[0]?.value || '-';
+                        testContent += `
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${value2.name}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${val}</td>
+                            </tr>`;
+                    });
+                    testContent += `</table>`;
+                } else if (test.name === 'Slope Test Differential Relay') {
+                    const jsonData = test.lineItems;
+                    const getDataByParamNumber = (paramNumber) => {
+                        const item = jsonData.find(item => item.parameterNumber === paramNumber);
+                        return item ? (item.readings?.[0]?.value || '').split(';') : [];
+                    };
+                    testContent += `
+                        <h4>Slope 1:</h4>
+                        <table style="text-align: center">
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="3">Phase</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="5">Injected Current (Amps)</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Measured Current (Amps)</th>
+                            </tr>
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="3">HV side</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">LV Side</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="2">I<sub>diff1</sub></th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="2">I<sub>bias1</sub></th>
+                            </tr>
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</td>
+                            </tr>`;
+                    const phases = getDataByParamNumber("LP-1021");
+                    const hvCurrentA1 = getDataByParamNumber("LP-1022");
+                    const hvCurrentA2 = getDataByParamNumber("LP-1023");
+                    const hvAngle = getDataByParamNumber("LP-1024");
+                    const lvCurrentA = getDataByParamNumber("LP-1025");
+                    const lvAngle = getDataByParamNumber("LP-1026");
+                    const iDiff1 = getDataByParamNumber("LP-1027");
+                    const iBias1 = getDataByParamNumber("LP-1028");
+                    for (let j = 0; j < phases.length; j++) {
+                        testContent += `
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${phases[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvCurrentA1[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvCurrentA2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvAngle[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${lvCurrentA[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${lvAngle[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${iDiff1[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${iBias1[j]}</td>
+                            </tr>`;
+                    }
+                    testContent += `</table>
+                        <h4>Slope 2:</h4>
+                        <table style="text-align: center">
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="3">Phase</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="5">Injected Current (Amps)</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">Measured Current (Amps)</th>
+                            </tr>
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="3">HV side</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">LV Side</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="2">I<sub>diff2</sub></th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="2">I<sub>bias2</sub></th>
+                            </tr>
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</td>
+                            </tr>`;
+                    const phases2 = getDataByParamNumber("LP-1029");
+                    const hvCurrentA3 = getDataByParamNumber("LP-1030");
+                    const hvCurrentA4 = getDataByParamNumber("LP-1031");
+                    const hvAngle2 = getDataByParamNumber("LP-1032");
+                    const lvCurrentA2 = getDataByParamNumber("LP-1033");
+                    const lvAngle2 = getDataByParamNumber("LP-1034");
+                    const iDiff2 = getDataByParamNumber("LP-1035");
+                    const iBias2 = getDataByParamNumber("LP-1036");
+                    for (let j = 0; j < phases2.length; j++) {
+                        testContent += `
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${phases2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvCurrentA3[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvCurrentA4[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${hvAngle2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${lvCurrentA2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${lvAngle2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${iDiff2[j]}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${iBias2[j]}</td>
+                            </tr>`;
+                    }
+                    testContent += `</table>
+                        <table style="text-align: center">
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Phase</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="4">Slope (%)= ((IDiff2-IDiff1) / (IBias2-IBias1))*100</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Slope (%)</th>
+                            </tr>`;
+                    const slopeItem = jsonData.find(item => item.name === "Slope (%)");
+                    let slopeReadings = slopeItem ? (slopeItem.readings?.[0]?.value || '').split(';') : ['Formula', 'Formula', 'Formula'];
+                    ['R', 'Y', 'B'].forEach((phase, idx) => {
+                        testContent += `
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${phase}</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">${slopeReadings[idx] || 'Formula'}</td>
+                            </tr>`;
+                    });
+                    testContent += `</table>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder">Remarks</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2" style="text-align: left;">${test.lineItems[0]?.remarks || ''}</td>
+                            </tr>
+                        </table>`;
+                } else if (test.name.includes('Stability Test')) {
+                    let extractedReadings = [];
+                    let maxReadings = 0;
+                    let statusValue = '';
+                    $.each(test.lineItems, function (idx, item) {
+                        let readingValues = [];
+                        $.each(item.readings || [], function (rIndex, reading) {
+                            let splitValues = (reading.value || '').split(';');
+                            readingValues.push(...splitValues);
+                        });
+                        if (item.name === 'Status') {
+                            statusValue = readingValues[0] || '';
+                        }
+                        extractedReadings.push(readingValues);
+                        maxReadings = Math.max(maxReadings, readingValues.length);
+                    });
+                    testContent += `
+                        <table style="text-align: center">
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="3">Phase</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="4">Injected Current (Amps)</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="3">Status</td>
+                            </tr>
+                            <tr>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">HV Side</td>
+                                <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="2">LV Side</td>
+                            </tr>
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Current A</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Angle °</th>
+                            </tr>`;
+                    for (let readingIndex = 0; readingIndex < maxReadings; readingIndex++) {
+                        testContent += "<tr>";
+                        $.each(test.lineItems, function (idx, item) {
+                            if (item.name === "Status" && readingIndex === 0) {
+                                testContent += `<td class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="${maxReadings}" style="text-align:center;">${statusValue}</td>`;
+                            } else if (item.name !== "Status") {
+                                let val = extractedReadings[idx][readingIndex] ? extractedReadings[idx][readingIndex].trim() : '';
+                                testContent += `<td class="inputSlot bottomBorderThis rightBorder leftBorder">${val}</td>`;
+                            }
+                        });
+                        testContent += "</tr>";
+                    }
+                    testContent += `
+                        <tr>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder">Remarks</td>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="5" style="text-align: left;">${test.lineItems[0]?.remarks || ''}</td>
+                        </tr>
+                        </table>`;
+                } else if (test.name.includes('Harmonics Test')) {
+                    let maxReadings = 0;
+                    let extractedReadings = [];
+                    $.each(test.lineItems, function (idx, item) {
+                        let readingValues = [];
+                        $.each(item.readings || [], function (rIndex, reading) {
+                            let splitValues = (reading.value || '').split(';');
+                            readingValues.push(...splitValues);
+                        });
+                        extractedReadings.push(readingValues);
+                        maxReadings = Math.max(maxReadings, readingValues.length);
+                    });
+                    testContent += `
+                        <table style="text-align: center">
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Level of Harmonics</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">50Hz HV Current (A)</th>`;
+                    const harmFreq = test.name.includes('2H') ? '100Hz HV Current (A)' : '250Hz HV Current (A)';
+                    testContent += `<th class="inputSlot bottomBorderThis rightBorder leftBorder">${harmFreq}</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Status</th>
+                            </tr>`;
+                    let firstColAdded = false;
+                    for (let readingIndex = 0; readingIndex < maxReadings; readingIndex++) {
+                        testContent += "<tr>";
+                        if (!firstColAdded) {
+                            let firstColumnValue = extractedReadings[0][0] || '';
+                            testContent += `<td class="inputSlot bottomBorderThis rightBorder leftBorder" rowspan="${maxReadings}">${firstColumnValue}</td>`;
+                            firstColAdded = true;
+                        }
+                        for (let colIndex = 1; colIndex < extractedReadings.length; colIndex++) {
+                            let value = extractedReadings[colIndex][readingIndex] || '';
+                            testContent += `<td class="inputSlot bottomBorderThis rightBorder leftBorder">${value}</td>`;
+                        }
+                        testContent += "</tr>";
+                    }
+                    testContent += `
+                        <tr>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder">Remarks</td>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder" colspan="3" style="text-align: left;">${test.lineItems[0]?.remarks || ''}</td>
+                        </tr>
+                        </table>`;
+                    const formulaFreq = test.name.includes('2H') ? '100Hz' : '250Hz';
+                    testContent += `<h4>Level of Harmonics = (${formulaFreq} HV Current (A) / 50Hz HV Current (A)) * 100</h4>`;
+                } else if (test.name === 'Test Results DIFFERENTIAL PROTECTION RELAY') {
+                    let maxReadings = 0;
+                    let extractedReadings = [];
+                    $.each(test.lineItems, function (idx, item) {
+                        let readingValues = [];
+                        $.each(item.readings || [], function (rIndex, reading) {
+                            let splitValues = (reading.value || '').split(';');
+                            readingValues.push(...splitValues);
+                        });
+                        extractedReadings.push(readingValues);
+                        maxReadings = Math.max(maxReadings, readingValues.length);
+                    });
+                    testContent += `
+                        <table style="text-align: center">
+                            <tr>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Test Identification</th>
+                                <th class="inputSlot bottomBorderThis rightBorder leftBorder">Condition Monitoring / Remarks</th>
+                            </tr>`;
+                    for (let readingIndex = 0; readingIndex < maxReadings; readingIndex++) {
+                        testContent += "<tr>";
+                        $.each(extractedReadings, function (idx, readingArray) {
+                            let val = readingArray[readingIndex] ? readingArray[readingIndex].trim() : '';
+                            testContent += `<td class="inputSlot bottomBorderThis rightBorder leftBorder">${val}</td>`;
+                        });
+                        testContent += "</tr>";
+                    }
+                    testContent += `
+                        <tr>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder">Remarks</td>
+                            <td class="inputSlot bottomBorderThis rightBorder leftBorder">${test.lineItems[0]?.remarks || ''}</td>
+                        </tr>
+                        </table>`;
+                }
+                htmlContent += testContent;
+                htmlContent += footers;
+            }
+
+            function updateTotalPageCount(htmlContent) {
+                let pageBreaks = (htmlContent.match(/<div class="page-break"><\/div>/gi) || []).length;
+                let totalPages = pageBreaks + 1;
+                return htmlContent.replace(/Page (\d+) of \{TotalpageNo\}/g, `Page $1 of ${totalPages}`);
+            }
+
+            htmlContent = updateTotalPageCount(htmlContent);
+            $('#content').html(htmlContent);
+        }
+        foDynamicComponentJS();
+    </script>
+</body>
+
+</html>

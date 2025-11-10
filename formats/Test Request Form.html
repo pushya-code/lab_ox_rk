@@ -1,0 +1,640 @@
+<div class="body">
+    <style>
+        @media screen {
+            .body {
+                border: 1px solid black;
+                padding: 10px;
+                margin: 10px;
+            }
+            .print-only {
+                display: none;
+            }
+            .screen-only {
+                display: block;
+            }
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body { 
+                font-family: Arial, sans-serif; 
+                font-size: 12px;
+                margin: 0; 
+                padding: 0; 
+                width: auto; 
+                line-height: 1.2 !important;
+            }
+            .body {
+                box-sizing: border-box;
+            }
+            .container { 
+                max-width: none;
+                width: 100%; 
+                margin: 0 auto; 
+                padding: 0;
+                box-sizing: border-box;
+            }
+            .print-only {
+                display: block;
+            }
+            .screen-only {
+                display: none !important;
+            }
+            table { 
+                page-break-inside: auto !important; 
+                break-inside: auto !important;
+                width: 100%; 
+                border-collapse: collapse; 
+                margin-bottom: 10px !important;
+                border-spacing: 0px;
+            }
+            tr {
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            td, th { 
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+                border: 1px solid black; 
+                padding: 3px 5px !important;
+                text-align: left; 
+                font-size: 11px;
+                line-height: 1.1 !important;
+                vertical-align: top;
+            }
+            th {
+                background-color: #f0f0f0;
+                text-align: center;
+                font-weight: bold;
+            }
+            .checkbox {
+                width: 20px;
+                text-align: center;
+                font-size: 12px;
+            }
+            .form-field {
+                border: 1px solid black;
+                padding: 5px;
+                min-height: 20px;
+                margin-bottom: 5px;
+            }
+            .header-row td {
+                border: none;
+                font-weight: bold;
+                font-size: 12px;
+            }
+            .parameter-table {
+                font-size: 10px;
+            }
+            .parameter-table td {
+                padding: 2px;
+                border: 1px solid black;
+            }
+            .parameter-table .checkbox-col {
+                width: 15px;
+                text-align: center;
+                padding: 2px !important;
+            }
+            .parameter-table input[type="checkbox"] {
+                width: 12px;
+                height: 12px;
+                transform: scale(0.8);
+            }
+            .review-table {
+                font-size: 10px;
+            }
+            .review-table td {
+                padding: 2px;
+                vertical-align: top;
+            }
+            .review-table .status-col {
+                width: 80px;
+                text-align: center;
+            }
+            .review-table input[type="checkbox"] {
+                width: 10px;
+                height: 10px;
+                transform: scale(0.7);
+                margin: 0 2px;
+            }
+            .signature-section {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 20px;
+            }
+            .signature-box {
+                width: 30%;
+                border: 1px solid black;
+                padding: 10px;
+                text-align: center;
+            }
+            /* .header-table {
+                border: none;
+                margin-bottom: 20px;
+            }
+            .header-table td {
+                border: none;
+                padding: 5px;
+                font-weight: bold;
+                text-align: center;
+            }
+            .header-table .sub-header {
+                font-size: 14px;
+                font-weight: bold;
+            }
+            .header-table .issue-info {
+                font-size: 10px;
+                text-align: right;
+            } */
+            .fields-table {
+                page-break-after: always;
+            }
+            .fields-table td.label {
+                border: none;
+                width: 40%;
+                padding: 0;
+            }
+            .fields-table td.value {
+                border: 1px solid black;
+                width: 60%;
+                padding: 5px;
+            }
+            .fields-table .multi-value {
+                height: 60px;
+                vertical-align: top;
+            }
+            .fields-table .date-row td {
+                width: 25%;
+            }
+            .fields-table .date-row .label {
+                border: none;
+                padding: 0;
+            }
+            .fields-table .date-row .value {
+                border: 1px solid black;
+                padding: 5px;
+            }
+            .fields-table th,
+            .fields-table td {
+                font-size: 12px !important;      
+                line-height: 1.2 !important;      
+                padding: 8px 10px !important;     
+                border: 2px solid black !important; 
+                vertical-align: middle !important;
+            }
+
+            .fields-table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+                font-family: Arial, sans-serif !important;
+                font-size: 12px !important;
+            }
+
+            .fields-table th {
+                font-weight: 600 !important;
+                text-align: left !important;
+            }
+
+            .fields-table .multi-value {
+                line-height: 1.2 !important;
+                min-height: 40px !important;
+                vertical-align: top !important;
+            }
+            .long-text {
+                white-space: normal;
+                word-wrap: break-word;
+            }
+            /* .header-table .sample-code-row td {
+                border: 1px solid black;
+                padding: 4px 6px;
+            } */
+        }
+        .row { display: flex; flex-wrap: wrap; margin: 0; }
+        .col-6 { flex: 0 0 50%; max-width: 50%; }
+        .col-12 { flex: 0 0 100%; max-width: 100%; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid black; padding: 5px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+    <div class="container">
+    </div>
+</div>
+<script>
+function formatDate(dateStr) {
+    if (!dateStr) return '--';
+    var d = new Date(dateStr);
+    if (isNaN(d.getTime())) return '--';
+    var day = ('0' + d.getDate()).slice(-2);
+    var month = ('0' + (d.getMonth() + 1)).slice(-2);
+    var year = d.getFullYear();
+    return `${day}.${month}.${year}`;
+}
+
+function isSelected(paramName, lineItems) {
+    var paramLower = paramName.toLowerCase();
+    return lineItems.some(function(item) {
+        var itemLower = item.name.toLowerCase();
+        return itemLower.includes(paramLower) || paramLower.includes(itemLower);
+    });
+}
+
+function generateDualTable(leftParams, leftTitle, rightParams, rightTitle, lineItems) {
+    var maxRows = Math.max(leftParams.length, rightParams.length);
+   var rows = '';
+    for (var i = 0; i < maxRows; i++) {
+        var leftTick = i < leftParams.length 
+            ? `<td class="checkbox-col" style="text-align:center;"><input type="checkbox"></td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        var leftParam = i < leftParams.length 
+            ? `<td style="text-align:left;">${leftParams[i].name}</td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        var leftMethod = i < leftParams.length 
+            ? `<td style="text-align:center;">${leftParams[i].method}</td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        var rightTick = i < rightParams.length 
+            ? `<td class="checkbox-col" style="text-align:center;"><input type="checkbox"></td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        var rightParam = i < rightParams.length 
+            ? `<td style="text-align:left;">${rightParams[i].name}</td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        var rightMethod = i < rightParams.length 
+            ? `<td style="text-align:center;">${rightParams[i].method}</td>` 
+            : '<td style="text-align:center;"></td>';
+            
+        rows += `<tr style="text-align:center;">${leftTick}${leftParam}${leftMethod}${rightTick}${rightParam}${rightMethod}</tr>`;
+    }
+
+    return `
+    <table class="parameter-table" 
+        style="width:100%; border-collapse:collapse; text-align:center; font-family:Arial, sans-serif; font-size:12px; border:2px solid black;">
+        <thead>
+            <tr>
+                <th colspan="3" 
+                    style="text-align:center; font-weight:bold; background:none; border:2px solid black; padding:6px;">
+                    ${leftTitle}
+                </th>
+                <th colspan="3" 
+                    style="text-align:center; font-weight:bold; background:none; border:2px solid black; padding:6px;">
+                    ${rightTitle}
+                </th>
+            </tr>
+            <tr>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Please tick</th>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Parameter to test</th>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Test Method</th>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Please tick</th>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Parameter to test</th>
+                <th style="text-align:center; border:2px solid black; padding:6px;">Test Method</th>
+            </tr>
+        </thead>
+        <tbody style="text-align:center; border:2px solid black;">${rows}</tbody>
+    </table>`;
+    }
+
+function foDynamicComponentJS() {
+    var labRequest = labRequestObj || {};
+    var request = requestObj || {};
+    var requestSampleList = labRequest.requestSampleList || [];
+    var requestTests = [];
+    if (requestSampleList.length > 0) {
+        requestTests = requestSampleList[0].requestTests || [];
+    }
+    var lineItems = [];
+    if (requestTests.length > 0) {
+        lineItems = requestTests[0].lineItems || [];
+    }
+
+    var customer = request.customer || {};
+    var customerName = customer.name || request.customerName || '';
+    var customerBillingStreet = customer.billingStreet || customer.street || '';
+    var customerBillingStreet2 = customer.billingStreet2 || '';
+    var customerBillingCity = customer.billingCity || customer.city || '';
+    var customerBillingPostalCode = customer.billingPostalCode || customer.postalCode || '';
+    var customerBillingState = customer.billingState || customer.state || '';
+    var customerAddress = `${customerName}<br>${customerBillingStreet}<br>${customerBillingStreet2}, ${customerBillingCity} - ${customerBillingPostalCode}<br>${customerBillingState}`;
+    if (!customerName.trim()) {
+        customerAddress = 'Fare Labs Private Limited, Gurugram (Haryana)<br>, -<br>Haryana';
+    }
+
+    var sample = requestSampleList[0] || {};
+    var sampleQty = sample.sampleQty || request.numberOfSamples || 1;
+    var sampleUnit = sample.sampleUnit || request.sampleUnit || 'gm';
+
+    var sampleId = sample.sampleId || '';
+
+    var sampleCode = sampleId || request.ulrNumber || 'TC-16046250';
+    var reportDate = formatDate(request.reportDate);
+
+    var oilSeedsParams = [
+        { name: 'Moisture', method: 'FSSAI 03.006:2023' },
+        { name: 'Physical Examination', method: 'FSSAI 03.001:2023' },
+        { name: 'Oil/Alb./Fiber/FFA', method: '' },
+        { name: 'Fatty Acid Profile', method: 'FSSAI 01.093:2022' }
+    ];
+
+    var milkParams = [
+        { name: 'Moisture Content', method: 'FSSAI 02.001:2021' },
+        { name: 'Acid Value / FFA', method: 'FSSAI 02.009:2021' },
+        { name: 'Refractive Index', method: 'FSSAI 02.003:2021' },
+        { name: 'Fatty Acid Profile', method: 'FSSAI 02.019:2021' },
+        { name: 'Specific Gravity', method: 'FSSAI 02.002:2021' },
+        { name: 'Baudouin Test', method: 'FSSAI 02.013:2021' },
+        { name: 'Peroxide Value', method: 'FSSAI 02.042:2021' }
+    ];
+
+    var edibleOilsParams = [
+        { name: 'Moisture', method: 'FSSAI 01.086:2022' },
+        { name: 'Free Fatty Acid / FFA', method: 'FSSAI 01.089:2022' },
+        { name: 'Refractive Index', method: 'FSSAI 01.088:2022' },
+        { name: 'Reichert Meissl Value', method: 'FSSAI 01.090:2022' },
+        { name: 'Baudouin Test', method: 'FSSAI 01.091:2022' },
+        { name: 'Fatty Acid Profile', method: 'FSSAI 01.093:2022' }
+    ];
+
+    var gheeParams = [
+        { name: 'Moisture', method: 'FSSAI 01.086:2022' },
+        { name: 'Free Fatty Acid / FFA', method: 'FSSAI 01.089:2022' },
+        { name: 'Refractive Index', method: 'FSSAI 01.088:2022' },
+        { name: 'Reichert Meissl Value', method: 'FSSAI 01.090:2022' },
+        { name: 'Baudouin Test', method: 'FSSAI 01.091:2022' },
+        { name: 'Fatty Acid Profile', method: 'FSSAI 01.093:2022' }
+    ];
+
+    var oilSeedsMilkTable = generateDualTable(oilSeedsParams, 'Oil Seeds and by products & Cereals', milkParams, 'Milk & Milk Products', lineItems);
+    var edibleGheeTable = generateDualTable(edibleOilsParams, 'Edible Oils & Blended oils', gheeParams, 'Ghee', lineItems);
+
+    var receivedDate = request.receivedDate || '2025-10-23T00:00:00Z';
+    var expectedDeliveryDate = new Date(new Date(receivedDate).getTime() + 8 * 24 * 60 * 60 * 1000);
+    var expectedDelivery = formatDate(expectedDeliveryDate);
+
+    var remarks = request.testRemarks || labRequest.remarks || '';
+
+    var reviewRows = [
+        'Is the test method adequately defined, documented and understood?',
+        'Is the laboratory having capability and resources to meet the customer requirements?',
+        'Is appropriate test method selected for each test and capable of meeting customer requirements?',
+        'Is the quantity of sample is adequate to complete all the tests requested by customer?',
+        'Does the customer require statement of conformity? If yes, then refer the document against which the statement is to be given. (Document No. ________________________)',
+        'Is Decision rule applicable?',
+        'Are the customer requirements any opinion and interpretation on the results of the test?',
+        'Is the condition of sample, proper to conduct the test?',
+        'Is the sample contaminated?',
+        null, // for details
+        'Are the parameters covered under the scope of accreditation?'
+    ];
+
+    var reviewFields = [
+        'projectName',
+        'requestOwnerName',
+        'field4',
+        'samplingLocation',
+        'samplingPerformedBy',
+        'stackDiameter',
+        'stackHeight',
+        'stackTemperature',
+        'stackVelocity',
+        null, // for details
+        'windSpeed'
+    ];
+
+    var reviewBody = '';
+    reviewRows.forEach(function(point, index) {
+        if (index === 9) { // details row
+            reviewBody += `
+                <tr>
+                    <td>10.</td>
+                    <td>Details of sampling, if any</td>
+                    <td colspan="2" style="border: 1px solid black; padding: 5px;">${remarks}</td>
+                </tr>
+            `;
+        } else {
+            var sr = index + 1 + (index >= 9 ? 1 : 0);
+            var field = reviewFields[index];
+            var yesChecked = '';
+            var noChecked = '';
+            if (field) {
+                var value = request[field] || '';
+                var isYes = value.trim().toLowerCase() === 'yes';
+                yesChecked = isYes ? 'checked' : '';
+                noChecked = !isYes ? 'checked' : '';
+            }
+            reviewBody += `
+                <tr>
+                    <td>${sr}.</td>
+                    <td>${point}</td>
+                    <td style="text-align: center;"><input type="checkbox"></td>
+                    <td style="text-align: center;"><input type="checkbox"></td>
+                </tr>
+            `;
+        }
+    });
+    reviewBody += `
+        <tr>
+            <td colspan="4" style="border:1px solid black; padding:4px;"><strong>Others, if any</strong></td>
+        </tr>
+    `;
+
+    var fieldsTable = `
+        <table class="fields-table" 
+            style="width:100%; border-collapse:collapse; font-family:Arial, sans-serif; font-size:12px; border:1px solid black;">
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px; text-align:left; width:35%;">NAME & ADDRESS OF PARTY:</th>
+                <td style="border:1px solid black; padding:4px 6px;" class="multi-value">${customerAddress}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px; text-align:left;">CONTACT NO.</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.Customer.phone || ''}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">NAME & ADDRESS OF BUYER PARTY:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.architectName || '--'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">NAME & ADDRESS OF SELLER PARTY:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.consultantName || '--'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">NAME & ADDRESS OF NOTIFY PARTY:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.contractorName || 'NA'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">COMMODITY:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.field1 || 'Ghee'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">PRODUCT GROUP:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.environmentCondition || 'Food & Agricultural Products'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">SAMPLE AREA / VEHICLE NO.:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.sampleGivenBy || '--'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">BATCH NO. / CODE NO./ LOT NO.:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.batchNumber || '-'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">BRAND NAME:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.field1 || 'No'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">SAMPLE SEAL / STAMP DETAILS:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.field3 || '--'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">SAMPLE DRAWN / SUBMITTED BY:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.sampleDrawnBy || 'Self'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">DISCIPLINE:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${(request.analysisGroup || '') + ' & Physical'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">GRADE/VARIETY/TYPE:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.grade || 'NA'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">NO. OF BAGS / QUANTITY OF MATERIAL DECLARED:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.hsn || 'Yes'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">QUANTITY OF SAMPLE:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.modeOfPacking}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">RECEIVED SAMPLE CONDITIONS:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.sampleCondition || 'Satisfactory'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">MODE OF SAMPLE:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.modeOfPacking || 'Plastic Jar'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">ANY OTHER INFORMATION:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.sampleName || '--'}</td>
+            </tr>
+             <tr>
+                <th style="border:1px solid black; padding:4px 6px;">DATE OF MFG.:</th>
+                <td class="value" style="border: 1px solid black; padding: 5px;">${formatDate(request.manufacturingDate)}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">DATE OF EXP.:</th>
+                <td class="value" style="border: 1px solid black; padding: 5px;">${formatDate(request.expiryDate)}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">DATE OF SAMPLING:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${formatDate(request.AnalysisComplDate) || '--'}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">DATE OF RECEIVED SAMPLE:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${formatDate(request.receivedDate)}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">TEST NAME:</th>
+                <td style="border:1px solid black; padding:4px 6px;" class="long-text">${request.sampleReceivedBy}</td>
+            </tr>
+            <tr>
+                <th style="border:1px solid black; padding:4px 6px;">TESTING AS PER NABL / NON-NABL:</th>
+                <td style="border:1px solid black; padding:4px 6px;">${request.sampleType || 'NABL'}</td>
+            </tr>
+        </table>`;
+
+        function generateHeader(pageNum, isPage1) { 
+        var className = isPage1 ? 'header-table' : 'header-table print-only';
+        return `
+        <table class="${className}" style="width:100%; border-collapse:collapse; border:2px solid black; margin-bottom:5px; table-layout:relative;">
+            
+            <tr>
+                <!-- Left Side: Title -->
+                <td style="width:100%; border:2px solid gray; text-align:center; padding:6px;">
+                    <div style="font-size:20px; font-weight:bold;">R.K. Analytical Laboratories Pvt. Ltd., Junagadh</div>
+                    <div style="font-size:16px; font-weight:bold; margin-top:3px;">Test Request and Sample Receipt Report</div>
+                </td>
+
+                <!-- Right Side: Issue Info -->
+                <td style="width:30%; border:2px solid black; text-align:right; font-size:12px; font-weight:bold; vertical-align:top; padding:5px;">
+                    F/LMS/27<br>Issue No. 01<br>Page No. ${pageNum} of 2
+                </td>
+            </tr>
+
+            ${isPage1 ? `
+            <tr>
+                <td colspan="2" style="border:2px solid black; font-size:12px; font-weight:bold; padding:5px;">
+                    SAMPLE CODE NO. -> ${sampleCode || '--'}
+                    <span style="margin-left:40px;">DATE -> ${reportDate || '--'}</span>
+                </td>
+            </tr>` : ''}
+        </table>`;
+    }
+
+
+        var page1Header = generateHeader(1, true);
+        var page2Header = generateHeader(2, false);
+
+    var html = `
+        ${page1Header}
+
+        ${fieldsTable}
+
+        ${page2Header}
+
+        ${oilSeedsMilkTable}
+
+        ${edibleGheeTable}
+
+        <table class="review-table" style="width:100%; border-collapse:collapse; border:1px solid black; font-family:Arial; font-size:11px;">
+            <thead>
+                <tr>
+                    <th colspan="4" style="border:1px solid black; text-align:center; padding:4px; font-weight:bold;">
+                        Details of review
+                    </th>
+                </tr>
+                <tr>
+                    <th style="width:5%; border:1px solid black; text-align:center; padding:4px;">Sr. No.</th>
+                    <th style="width:65%; border:1px solid black; text-align:center; padding:4px;">Points reviewed</th>
+                    <th colspan="2" style="width:20%; border:1px solid black; text-align:center; padding:4px;">Status of review</th>
+                </tr>
+                <tr>
+                    <th colspan="2" style="border:1px solid black; text-align:center; padding:4px;"></th>
+                    <th style="width:10%; border:1px solid black; text-align:center; padding:4px;">Yes</th>
+                    <th style="width:10%; border:1px solid black; text-align:center; padding:4px;">No / NA</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${reviewBody}
+            </tbody>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; border:1px solid black; font-family:Arial; font-size:11px; margin-top:8px;">
+            <tr class="date-row">
+                <td style="border:1px solid black; padding:4px;">Expected delivery date</td>
+                <td style="border:1px solid black; padding:4px;">${expectedDelivery}</td>
+                <td style="border:1px solid black; padding:4px;">Sample to be retained for</td>
+                <td style="border:1px solid black; padding:4px;">15 Days</td>
+            </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; border:1px solid black; font-family:Arial; font-size:11px; margin-top:8px;">
+            <tr>
+                <th style="border:1px solid black; padding:4px; width:33.3%; text-align:center;">Test Request Form<br>Prepared By</th>
+                <th style="border:1px solid black; padding:4px; width:33.3%; text-align:center;">Reviewed And Approved By</th>
+                <th style="border:1px solid black; padding:4px; width:33.3%; text-align:center;">Signature of Customer or His Representative</th>
+            </tr>
+            <tr>
+                <td style="border:1px solid black; padding:4px; text-align:center;"><div style="border-bottom: 1px solid black; height: 30px; margin: 0 auto; width: 150px;"></div><br>Sample Receipt Technician</td>
+                <td style="border:1px solid black; padding:4px; text-align:center;"><div style="border-bottom: 1px solid black; height: 30px; margin: 0 auto; width: 150px;"></div><br>Technical Manager</td>
+                <td style="border:1px solid black; padding:4px; text-align:center;"><div style="border-bottom: 1px solid black; height: 30px; margin: 0 auto; width: 150px;"></div></td>
+            </tr>
+        </table>`;
+    $('.container').html(html);
+}
+
+foDynamicComponentJS();
+</script>

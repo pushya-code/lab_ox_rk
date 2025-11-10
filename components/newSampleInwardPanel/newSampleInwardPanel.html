@@ -1,0 +1,78 @@
+<div class="row animated fadeInRight aasaanPanel" id="newRequestPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>New  <small>Sample Request</small></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showAllRequestsOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-success btn-sm" id="createRequestBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="requestObj" action="/lb/create" method="post" id="newRequestForm">
+                    <div class="row" id="layoutRenderer_form">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Sample Group</label>
+                                <select class="select2 form-control requestInputRequiredField" name="SampleType" id="newRequestSampleTypeSelect" required>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Customer</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control serviceSelectInput1" id="requestAccountInput" required/>
+                                <input type="hidden" name="Customer.Id" class="selectSearchInputAutoCompleteId requestInputRequiredField" id="customerIdField"  required/>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Contact</label>
+                                <select class="select2 form-control requestInputRequiredField" name="Contact.Id" id="requestContactInput">
+                                    <option value="">--none--</option>
+                                </select>
+                                <input type="hidden" id="contactId">
+                            </div>
+                        </div>
+                        <!-- <div class="col-sm-6 newRequestField">
+                            <div class="form-group">
+                                <label>Request Options</label>
+                                <select class="select2 form-control" name="Options">
+                                    <option value="">--none--</option>
+                                    <option value="show_permissible_limits">Show Permissible Limits</option>
+                                </select>
+                            </div>
+                        </div> -->
+                    </div>
+                </form>
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true"> Add Samples </a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-default btn-sm" id="addSampleRowsBtn"><i class="fa fa-plus "></i> Add Rows </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead id="addSamplesTableHeader"></thead>
+                                        <tbody id="addSamplesTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+{
+  "name": "ReferenceNumber",
+  "label": "ReferenceNumber",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": "RKL{cy}{sm}{cd}{000}",
+  "dataObject": "LabSampleRequest"
+}

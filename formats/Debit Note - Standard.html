@@ -1,0 +1,135 @@
+<div id="wrapper">
+
+    <div id="page-wrapper" class="gray-bg" style="margin: 0 0 0 0;">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="wrapper wrapper-content animated fadeInRight" style="padding: 0 0 0 0;">
+                    <div class="ibox-content p-xl" style="border: none;">
+                        <div class="row">
+                            <div class="col-lg-12" style="text-align: center;">
+                                <h1 style="padding-top: 8rem;padding-bottom: 2rem;">DEBIT NOTE</h1>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive m-t">
+                                <table class="table table-bordered">
+                                    <thead>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="width: 50%;text-align: left;"><h4>To: {debitNoteObj.vendor.name}</h4>
+                                            {debitNoteObj.vendor.billingStreet},
+                                            {debitNoteObj.vendor.billingStreet2},<br/>
+                                            {debitNoteObj.vendor.billingCity}
+                                            {debitNoteObj.vendor.billingPostalCode}<br/>
+                                            {debitNoteObj.vendor.billingState}<br>
+                                            GST No. - {debitNoteObj.vendor.gst}<br/>
+                                        </th>
+                                        <th class="leftBorder rightBorder" style="width: 50%;text-align: left;">
+                                            <h4>Reference No. - <span class="text-navy">{debitNoteObj.number}</span></h4>
+                                            <strong>Date: {debitNoteObj.requestDate}</strong>
+                                        </th>
+                                    </tr>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="width: 50%;text-align: left;"><h4>Seller Details: </h4>
+                                            PAN No. - {companyPan}<br/>
+                                            GST No. - {companyGst}
+                                        </th>
+                                        <th class="leftBorder rightBorder" style="width: 50%;text-align: left;"><h4>Payment Details: </h4>
+                                            {paymentInfo}
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive m-t">
+                                <table class="table">
+                                    <thead>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="text-align: left;">Sr #</th>
+                                        <th class="leftBorder" style="text-align: left;">Particulars</th>
+                                        <th class="leftBorder" style="text-align: right;">Price (<span style="font-family: DejaVu Sans;">&#x20b9;</span>)</th>
+                                        <th class="leftBorder" style="text-align: right;">Discount (%)</th>
+                                        <th class="leftBorder rightBorder" style="text-align: right;">Line Total (<span style="font-family: DejaVu Sans;">&#x20b9;</span>)</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="invoiceLnItemTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;padding-bottom: 1rem;">
+                            <div class="col-lg-12">
+                                <h4>Amount (in words):</h4>
+                                {debitNoteObj.amountInWords}
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;padding-bottom: 3rem;">
+                            <div class="col-lg-12">
+                                <h4>Notes:</h4>
+                                {debitNoteObj.notes}&nbsp;
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;">
+                            <div class="col-lg-12">
+                                <strong>For {companyName}</strong><br><br><br>
+                                Authorized Signatory
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+    function foDynamicComponentJS() {
+        document.body.innerHTML = document.body.innerHTML
+            .replace("{debitNoteObj.vendor.name}", debitNoteObj.vendor.name)
+            .replace("{debitNoteObj.vendor.billingStreet}", debitNoteObj.vendor.billingStreet)
+            .replace("{debitNoteObj.vendor.billingStreet2}", debitNoteObj.vendor.billingStreet2)
+            .replace("{debitNoteObj.vendor.billingCity}", debitNoteObj.vendor.billingCity)
+            .replace("{debitNoteObj.vendor.billingPostalCode}", debitNoteObj.vendor.billingPostalCode)
+            .replace("{debitNoteObj.vendor.billingState}", debitNoteObj.vendor.billingState)
+            .replace("{debitNoteObj.vendor.gst}", debitNoteObj.vendor.gst)
+            .replace("{debitNoteObj.number}", debitNoteObj.number)
+            .replace("{debitNoteObj.requestDate}", JSUTIL.getDate(debitNoteObj.requestDate))
+            .replace("{debitNoteObj.refNum}", debitNoteObj.refNum)
+            .replace("{debitNoteObj.hsn}", debitNoteObj.hsn)
+            .replace("{companyPan}", companyObj.pan)
+            .replace("{companyGst}", companyObj.gst)
+            .replace("{sacCodeNo}", companyObj.sacCode)
+            .replace("{companyName}", companyObj.name)
+            .replace("{paymentInfo}", companyObj.paymentInfo)
+            .replace("{debitNoteObj.amountInWords}", debitNoteObj.amountInWords)
+            .replace("{debitNoteObj.notes}", debitNoteObj.notes)
+            .replace("{debitNoteObj.subTotalAmountBeforeDiscount}", debitNoteObj.subTotalAmountBeforeDiscount)
+            .replace("{debitNoteObj.priceAfterDiscount}", JSUTIL.getCurrencyINR(debitNoteObj.priceAfterDiscount))
+            .replace("{debitNoteObj.otherCharges}", JSUTIL.getCurrencyINR(debitNoteObj.otherCharges))
+            .replace("{debitNoteObj.expenseReimbursement}", JSUTIL.getCurrencyINR(debitNoteObj.expenseReimbursement))
+            .replace("{debitNoteObj.subTotalAmount}", JSUTIL.getCurrencyINR(debitNoteObj.subTotalAmount))
+            .replace("{debitNoteObj.totalAmount}", JSUTIL.getCurrencyINR(debitNoteObj.totalAmount));
+
+        var innerHtml = '';
+        $.each(debitNoteLineItemList, function (i, val) {
+            if(!val.discountPercent) { val.discountPercent = 0; }
+            innerHtml += '<tr class="topBorder"><td class="leftBorder">' + (i+1) + '</td><td class="leftBorder" style="text-align: left;"><div><strong>' + val.itemDescription + '</strong></div></td><td class="leftBorder" style="width: 12%;text-align: right;">' + JSUTIL.getCurrencyINR(val.itemPrice) + '</td><td class="leftBorder" style="width: 12%;text-align: right;">' + val.discountPercent + '</td><td class="lnItemTotal leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(val.lineTotal) + '</td></tr>';
+        });
+        if(debitNoteObj.otherCharges) {
+            innerHtml += '<tr id="otherChargeTr"><td class="leftBorder"></td><td class="leftBorder"></td><td class="leftBorder"></td><td class="greyBorderedCell leftBorder"><div><strong>Sampling Charge :</strong></div></td><td class="greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(debitNoteObj.otherCharges) + '</td></tr>';
+        }
+        if(debitNoteObj.expenseReimbursement) {
+            innerHtml += '<tr id="expenseReimbursementTr"><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"><div><strong>Expense Reimbursement :</strong></div></td><td class="greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(debitNoteObj.expenseReimbursement) + '</td></tr>';
+        }
+        innerHtml += '<tr class="topBorder"><td></td><td></td><td class="bottomBorderThis leftBorder" colspan="2"><div><strong>Sub-Total Before Tax:</strong></div></td><td class="bottomBorderThis leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(debitNoteObj.subTotalAmount) + '</td></tr>';
+        if(debitNoteObj.taxAccount) {
+            innerHtml += '<tr id="deduction1Tr"><td></td><td></td><td class="bottomBorderThis greyBorderedCell leftBorder" colspan="2"><div>' + debitNoteObj.taxAccount.name + '(' + debitNoteObj.taxAccount.amount + '%) :</div></td><td class="bottomBorderThis greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(debitNoteObj.taxAmount) + '</td></tr>';
+        }
+        if(debitNoteObj.taxAmount2) {
+            innerHtml += '<tr id="deduction2Tr"><td></td><td></td><td class="bottomBorderThis greyBorderedCell leftBorder" colspan="2"><div>' + debitNoteObj.taxAccount2.name + '(' + debitNoteObj.taxAccount2.amount + '%) :</div></td><td class="bottomBorderThis greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(debitNoteObj.taxAmount2) + '</td></tr>';
+        }
+        innerHtml += '<tr><td></td><td></td><td class="bottomBorderThis leftBorder" colspan="2"><div><strong>Total :</strong></div></td><td class="bottomBorderThis leftBorder rightBorder" style="text-align: right;">' + JSUTIL.getCurrencyINR(debitNoteObj.totalAmount) + '</td></tr>';
+        $('#invoiceLnItemTable').append(innerHtml);
+    }
+</script>

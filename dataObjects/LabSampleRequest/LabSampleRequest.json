@@ -1,0 +1,7 @@
+{
+  "name": "LabSampleRequest",
+  "label": "Lab Sample Request",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

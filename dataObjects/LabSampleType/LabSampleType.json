@@ -1,0 +1,7 @@
+{
+  "name": "LabSampleType",
+  "label": "Lab Sample Type",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

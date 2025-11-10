@@ -1,0 +1,50 @@
+{
+  "id": "100001252",
+  "name": "Review",
+  "uniqueName": "review2",
+  "appName": "lab",
+  "groupName": "Laboratory",
+  "subgroupName": null,
+  "sequence": 5,
+  "groupSequence": 31,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-flask",
+  "dataObject": "LabSampleRequest",
+  "listFields": null,
+  "listCondition": "RequestStatus='Awaiting Approval'",
+  "listOrderBy": "CreatedDate DESC",
+  "listLogic": null,
+  "inputFields": "ReferenceNumber;UlrNumber;Customer.Id;Contact.Id;ReceivedDate;SampleGivenBy;SampleType;SampleId;RequestStatus;RequestTotal;ReportDate;AnalysisStartDate;AnalysisComplDate;ReportDate;SampleReceivedBy;SampleUnit;WitnessName;SignedReportUploaded",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [],
+  "components": [
+    {
+      "name": "eSignReportModal",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "allReviewPanel",
+      "section": "",
+      "sequence": "1"
+    },
+    {
+      "name": "layout",
+      "section": "",
+      "sequence": "3"
+    },
+    {
+      "name": "editReviewPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "uploadAndSignReportPanel",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

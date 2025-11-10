@@ -1,0 +1,9 @@
+{
+  "name": "HasLeakage",
+  "label": "HasLeakage",
+  "dataType": "Picklist",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

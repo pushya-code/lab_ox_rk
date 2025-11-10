@@ -1,0 +1,9 @@
+{
+  "name": "Number",
+  "label": "Number",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "Invoice"
+}

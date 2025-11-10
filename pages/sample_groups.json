@@ -1,0 +1,53 @@
+{
+  "id": "100001367",
+  "name": "Sample Groups",
+  "uniqueName": "sample_groups",
+  "appName": "lab",
+  "groupName": "Master Data",
+  "subgroupName": null,
+  "sequence": 1,
+  "groupSequence": 32,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-database",
+  "dataObject": "LabSampleType",
+  "listFields": null,
+  "listCondition": null,
+  "listOrderBy": null,
+  "listLogic": null,
+  "inputFields": "Name;Description;ShortCode;Layout.Id;SampleLayout.Id;SequenceFormat;DefaultTests",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [
+    {
+      "groupButtons": [],
+      "name": "New Sample Group",
+      "sequence": "1",
+      "group": "",
+      "groupSequence": "",
+      "type": "newSampleGroupBtn",
+      "icon": "fa-plus",
+      "styleClass": "",
+      "elementId": "",
+      "visibleOnLoad": null
+    }
+  ],
+  "components": [
+    {
+      "name": "editSampleGroupPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "newSampleGroupPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "allSampleGroupPanel",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

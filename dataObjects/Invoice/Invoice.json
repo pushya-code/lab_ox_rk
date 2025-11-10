@@ -1,0 +1,7 @@
+{
+  "name": "Invoice",
+  "label": "Invoice",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

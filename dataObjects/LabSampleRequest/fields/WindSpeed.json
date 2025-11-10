@@ -1,0 +1,9 @@
+{
+  "name": "WindSpeed",
+  "label": "WindSpeed",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "100001253",
+  "name": "Sample Inward",
+  "uniqueName": "sample_inward",
+  "appName": "lab",
+  "groupName": "Laboratory",
+  "subgroupName": null,
+  "sequence": 2,
+  "groupSequence": 31,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-flask",
+  "dataObject": "LabSampleRequest",
+  "listFields": null,
+  "listCondition": "",
+  "listOrderBy": "CreatedDate DESC",
+  "listLogic": null,
+  "inputFields": "ReferenceNumber;Customer.Id;ReceivedDate;SampleType;SampleId;RequestStatus;RequestTotal;Contact.Id;SignedReportUploaded;",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [
+    {
+      "groupButtons": [],
+      "name": "Create Invoice",
+      "sequence": "3",
+      "group": "",
+      "groupSequence": "",
+      "type": "createInvoiceFromRequestsBtn",
+      "icon": "fa-file-text",
+      "styleClass": "btn-white",
+      "elementId": "",
+      "visibleOnLoad": null
+    },
+    {
+      "groupButtons": [],
+      "name": "New Request",
+      "sequence": "1",
+      "group": "",
+      "groupSequence": "",
+      "type": "newRequestBtn",
+      "icon": "fa-plus",
+      "styleClass": "",
+      "elementId": "",
+      "visibleOnLoad": null
+    },
+    {
+      "groupButtons": [],
+      "name": "Clone",
+      "sequence": "2",
+      "group": "",
+      "groupSequence": "",
+      "type": "cloneFromRequestBtn",
+      "icon": "fa-copy",
+      "styleClass": "btn-white",
+      "elementId": "",
+      "visibleOnLoad": null
+    }
+  ],
+  "components": [
+    {
+      "name": "inwardSelectParameterPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "editSampleInwardPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "layout",
+      "section": "",
+      "sequence": "1"
+    },
+    {
+      "name": "inwardNewServicePanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "allSampleInwardPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "newSampleInwardPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "inwardNewParameterPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "inwardAddCustomParameterPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "inwardAddTestsPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "inwardSelectSampleTestModal",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

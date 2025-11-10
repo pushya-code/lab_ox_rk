@@ -1,0 +1,141 @@
+<div id="wrapper">
+
+    <div id="page-wrapper" class="gray-bg" style="margin: 0 0 0 0;">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="wrapper wrapper-content animated fadeInRight" style="padding: 0 0 0 0;">
+                    <div class="ibox-content p-xl" style="border: none;">
+                        <div class="row">
+                            <div class="col-lg-12" style="text-align: center;">
+                                <h1 style="padding-top: 8rem;padding-bottom: 2rem;">TAX INVOICE</h1>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive m-t">
+                                <table class="table table-bordered">
+                                    <thead>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="width: 50%;text-align: left;"><h4>To: {invoiceObj.customer.name}</h4>
+                                            {invoiceObj.customer.billingStreet},
+                                            {invoiceObj.customer.billingStreet2},<br/>
+                                            {invoiceObj.customer.billingCity}
+                                            {invoiceObj.customer.billingPostalCode}<br/>
+                                            {invoiceObj.customer.billingState}<br>
+                                            GST No. - {invoiceObj.customer.gst}<br/>
+                                        </th>
+                                        <th class="leftBorder rightBorder" style="width: 50%;text-align: left;">
+                                            <h4>Invoice No. - <span class="text-navy">{invoiceObj.number}</span></h4>
+                                            <strong>Invoice Date: {invoiceObj.invoiceDate}</strong>
+                                        </th>
+                                    </tr>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="width: 50%;text-align: left;"><h4>Seller Details: </h4>
+                                            PAN No. - {companyPan}<br/>
+                                            GST No. - {companyGst}<br/>
+                                            SAC Code - {sacCodeNo}
+                                        </th>
+                                        <th class="leftBorder rightBorder" style="width: 50%;text-align: left;"><h4>Payment Details: </h4>
+                                            {paymentInfo}
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="table-responsive m-t">
+                                <table class="table">
+                                    <thead>
+                                    <tr class="greyBorderedCell">
+                                        <th class="leftBorder" style="text-align: left;">Sr #</th>
+                                        <th class="leftBorder" style="text-align: left;">Particulars</th>
+                                        <th class="leftBorder" style="text-align: right;">Price (<span style="font-family: DejaVu Sans;">&#x20b9;</span>)</th>
+                                        <th class="leftBorder" style="text-align: right;">Discount (%)</th>
+                                        <th class="leftBorder rightBorder" style="text-align: right;">Line Total (<span style="font-family: DejaVu Sans;">&#x20b9;</span>)</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="invoiceLnItemTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;padding-bottom: 1rem;">
+                            <div class="col-lg-12">
+                                <h4>Amount (in words):</h4>
+                                {invoiceObj.amountInWords}
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;padding-bottom: 3rem;">
+                            <div class="col-lg-12">
+                                <h4>Notes:</h4>
+                                {invoiceObj.notes}&nbsp;
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 1rem;">
+                            <div class="col-lg-12">
+                                <strong>For {companyName}</strong><br><br><br>
+                                Authorized Signatory
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+    function foDynamicComponentJS() {
+        document.body.innerHTML = document.body.innerHTML
+            .replace("{invoiceObj.customer.name}", invoiceObj.customer.name)
+            .replace("{invoiceObj.customer.billingStreet}", invoiceObj.customer.billingStreet)
+            .replace("{invoiceObj.customer.billingStreet2}", invoiceObj.customer.billingStreet2)
+            .replace("{invoiceObj.customer.billingCity}", invoiceObj.customer.billingCity)
+            .replace("{invoiceObj.customer.billingPostalCode}", invoiceObj.customer.billingPostalCode)
+            .replace("{invoiceObj.customer.billingState}", invoiceObj.customer.billingState)
+            .replace("{invoiceObj.customer.gst}", invoiceObj.customer.gst)
+            .replace("{invoiceObj.number}", invoiceObj.number)
+            .replace("{invoiceObj.invoiceDate}", JSUTIL.getDate(invoiceObj.invoiceDate))
+            .replace("{invoiceObj.refNum}", invoiceObj.refNum)
+            .replace("{invoiceObj.hsn}", invoiceObj.hsn)
+            .replace("{companyPan}", companyObj.pan)
+            .replace("{companyGst}", companyObj.gst)
+            .replace("{sacCodeNo}", companyObj.sacCode)
+            .replace("{companyName}", companyObj.name)
+            .replace("{paymentInfo}", companyObj.paymentInfo)
+            .replace("{invoiceObj.amountInWords}", invoiceObj.amountInWords)
+            .replace("{invoiceObj.notes}", invoiceObj.notes)
+            .replace("{invoiceObj.subTotalAmountBeforeDiscount}", invoiceObj.subTotalAmountBeforeDiscount)
+            .replace("{invoiceObj.priceAfterDiscount}", JSUTIL.getCurrencyINR(invoiceObj.priceAfterDiscount))
+            .replace("{invoiceObj.otherCharges}", JSUTIL.getCurrencyINR(invoiceObj.otherCharges))
+            .replace("{invoiceObj.expenseReimbursement}", JSUTIL.getCurrencyINR(invoiceObj.expenseReimbursement))
+            .replace("{invoiceObj.subTotalAmount}", JSUTIL.getCurrencyINR(invoiceObj.subTotalAmount))
+            .replace("{invoiceObj.deduction.name}", invoiceObj.deduction.name)
+            .replace("{invoiceObj.deduction.amount}", invoiceObj.deduction.amount)
+            .replace("{invoiceObj.deduction2.name}", invoiceObj.deduction2.name)
+            .replace("{invoiceObj.deduction2.amount}", invoiceObj.deduction2.amount)
+            .replace("{invoiceObj.taxAmount}", JSUTIL.getCurrencyINR(invoiceObj.taxAmount))
+            .replace("{invoiceObj.taxAmount2}", JSUTIL.getCurrencyINR(invoiceObj.taxAmount2))
+            .replace("{invoiceObj.totalAmount}", JSUTIL.getCurrencyINR(invoiceObj.totalAmount));
+
+        var innerHtml = '';
+        $.each(invoiceLineItems, function (i, val) {
+            innerHtml += '<tr class="topBorder"><td class="leftBorder">' + (i+1) + '</td><td class="leftBorder" style="text-align: left;"><div><strong>' + val.jobWorkItem + '</strong></div></td><td class="leftBorder" style="width: 12%;text-align: right;">' + JSUTIL.getCurrencyINR(val.itemPrice) + '</td><td class="leftBorder" style="width: 12%;text-align: right;">' + val.discountPercent + '</td><td class="lnItemTotal leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(val.priceAfterDiscount) + '</td></tr>';
+        });
+        if(invoiceObj.otherCharges) {
+            innerHtml += '<tr id="otherChargeTr"><td class="leftBorder"></td><td class="leftBorder"></td><td class="leftBorder"></td><td class="greyBorderedCell leftBorder"><div><strong>Sampling Charge :</strong></div></td><td class="greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(invoiceObj.otherCharges) + '</td></tr>';
+        }
+        if(invoiceObj.expenseReimbursement) {
+            innerHtml += '<tr id="expenseReimbursementTr"><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"></td><td class="greyBorderedCell leftBorder"><div><strong>Expense Reimbursement :</strong></div></td><td class="greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(invoiceObj.expenseReimbursement) + '</td></tr>';
+        }
+        innerHtml += '<tr class="topBorder"><td></td><td></td><td class="bottomBorderThis leftBorder" colspan="2"><div><strong>Sub-Total Before Tax:</strong></div></td><td class="bottomBorderThis leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(invoiceObj.subTotalAmount) + '</td></tr>';
+        if(invoiceObj.deduction) {
+            innerHtml += '<tr id="deduction1Tr"><td></td><td></td><td class="bottomBorderThis greyBorderedCell leftBorder" colspan="2"><div>' + invoiceObj.deduction.name + '(' + invoiceObj.deduction.amount + '%) :</div></td><td class="bottomBorderThis greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(invoiceObj.taxAmount) + '</td></tr>';
+        }
+        if(invoiceObj.deduction2) {
+            innerHtml += '<tr id="deduction2Tr"><td></td><td></td><td class="bottomBorderThis greyBorderedCell leftBorder" colspan="2"><div>' + invoiceObj.deduction2.name + '(' + invoiceObj.deduction2.amount + '%) :</div></td><td class="bottomBorderThis greyBorderedCell leftBorder rightBorder" align="right">' + JSUTIL.getCurrencyINR(invoiceObj.taxAmount2) + '</td></tr>';
+        }
+        innerHtml += '<tr><td></td><td></td><td class="bottomBorderThis leftBorder" colspan="2"><div><strong>Total :</strong></div></td><td class="bottomBorderThis leftBorder rightBorder" style="text-align: right;">' + JSUTIL.getCurrencyINR(invoiceObj.totalAmount) + '</td></tr>';
+        $('#invoiceLnItemTable').append(innerHtml);
+    }
+</script>

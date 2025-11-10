@@ -1,0 +1,17 @@
+{
+  "appId": "fx00501w",
+  "name": "Laboratory",
+  "version": "0.11.1",
+  "type": null,
+  "description": "Laboratory Management ERP is a comprehensive solution designed to streamline and automate every aspect of laboratory operations—from Sample Inward, Planning, Analysis, and Review—all within a single platform.",
+  "formats": [],
+  "pages": [],
+  "components": [],
+  "classes": [],
+  "profiles": [],
+  "permissions": [],
+  "settings": ["multiple_samples_per_request","generate_ulr_in_inward","test_methods_for_tests","modify_request_after_review","sample_request_pricing","reports_per_service","generate_sampleid","data_encryption","accounting_system","audit_trails","modify_specification_in_qc","no_equipment_selection_analysis","generate_ulr_in_inward","test_methods_for_tests","modify_request_after_review","reports_per_service","generate_sampleid","data_encryption","accounting_system"],
+  "labels": [],
+  "reports": [],
+  "dataObjects": ["Department","Employee","Invoice","LabParameter","LabParameterItem","LabParameterUncertainity","LabRequestLineItemReading","LabSample","LabSampleRequest","LabSampleRequestLineItem","LabSampleType","LabService","LabTestMethod","ProformaInvoice","Quote","TaxBracket"]
+}

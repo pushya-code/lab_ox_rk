@@ -1,0 +1,45 @@
+{
+  "id": "100001251",
+  "name": "Quality Control",
+  "uniqueName": "quality_control2",
+  "appName": "lab",
+  "groupName": "Laboratory",
+  "subgroupName": null,
+  "sequence": 4,
+  "groupSequence": 31,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-flask",
+  "dataObject": "LabSampleRequest",
+  "listFields": null,
+  "listCondition": "RequestStatus='QC Analysis' OR RequestStatus='QC'",
+  "listOrderBy": "CreatedDate DESC",
+  "listLogic": null,
+  "inputFields": "ReferenceNumber;Customer.Id;ReceivedDate;SampleType;SampleId;RequestStatus;RequestTotal;DrawnDate;Contact.Id;SignedReportUploaded;",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [],
+  "components": [
+    {
+      "name": "layout",
+      "section": "",
+      "sequence": "4"
+    },
+    {
+      "name": "allQualityControlPanel",
+      "section": "",
+      "sequence": "1"
+    },
+    {
+      "name": "mathJSOriginal",
+      "section": "",
+      "sequence": "3"
+    },
+    {
+      "name": "editQualityControlPanel",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

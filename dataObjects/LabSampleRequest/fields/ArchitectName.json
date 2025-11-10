@@ -1,0 +1,9 @@
+{
+  "name": "ArchitectName",
+  "label": "ArchitectName",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

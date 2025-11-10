@@ -1,0 +1,9 @@
+{
+  "name": "SampleCondition",
+  "label": "SampleCondition",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

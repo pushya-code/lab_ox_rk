@@ -1,0 +1,195 @@
+<div class="row animated fadeInRight aasaanPanel" id="editTestPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5><span id="editTestTitle"></span>  <small>Test Detail</small></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showAllTestAndParametersOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="deleteTestBtn"><i class="fa fa-trash"></i> Delete </button>
+                    <button type="button" class="btn btn-white btn-sm recordEditBtn"><i class="fa fa-pencil"></i> Edit </button>
+                    <button type="button" class="btn btn-white btn-sm" id="editTestSaveBtn"><i class="fa fa-check "></i> Save </button>
+                    <button type="button" class="btn btn-white btn-sm" id="testCloneBtn"><i class="fa fa-copy"></i> Clone </button>
+                    <button type="button" class="btn btn-white btn-sm" id="serviceTestMethodsBtn"><i class="fa fa-flask "></i> Test Methods </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="testObj" action="" method="post" id="editTestUpdateForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control editTestInput" name="name" disabled required>
+                            </div>
+                            <div class="form-group">
+                                <label>JobCard Report Format</label>
+                                <input type="text" placeholder="search.." name="jobCardReportFormat" class="typeahead_3 form-control editTestInput selectSearchInputAutoCompleteStr" aria-description="search/format" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Raw Data Sheet Format</label>
+                                <input type="text" placeholder="search.." name="dataSheetFormat" class="typeahead_3 form-control editTestInput selectSearchInputAutoCompleteStr" aria-description="search/format" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings (Per Sample)</label>
+                                 <input type="number" class="form-control editTestInput" name="numberOfReadings" min="0" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control editTestInput" name="description" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Analysis Report Format</label>
+                                <input type="text" placeholder="search.." name="analysisReportFormat" class="typeahead_3 form-control editTestInput selectSearchInputAutoCompleteStr" aria-description="search/format" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Field Data Sheet Format</label>
+                                <input type="text" placeholder="search.." name="fieldDataSheetFormat" class="typeahead_3 form-control editTestInput selectSearchInputAutoCompleteStr" aria-description="search/format" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit Price</label>
+                                <input type="number" class="form-control editTestInput" name="price" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">Parameters</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="row" style="padding-bottom: 10px;">
+                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6" align="right">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-success btn-sm" id="newParameterBtn"><i class="fa fa-plus "></i> Add Parameter </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" >
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th>Name</th>
+                                                <th>Performed At</th>
+                                                <th>Unit</th>
+                                                <th>Specification</th>
+                                                <th>Test Method</th>
+                                                <th>MU</th>
+                                                <th># Readings</th>
+                                                <th>Charge</th>
+                                                <th>Order</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody id="allTestParameterTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="serviceTestMethodModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Test Method</h4>
+                <small class="font-bold">Define a test method for the selected Service</small>
+            </div>
+            <div class="modal-body" style="padding: 20px 15px 20px 15px;">
+                <div class="wrapper wrapper-content animated fadeInRight">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                </tr>
+                                </thead>
+                                <tbody id="serviceTestMethodTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control serviceTestMethodInput" name="Name">
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control serviceTestMethodInput" name="Description">
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-success btn-sm" id="saveServiceTestMethodBtn" style="margin-top: 24px;">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="testMethodModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Test Method</h4>
+                <small class="font-bold">Define a test method for the selected Parameter</small>
+            </div>
+            <div class="modal-body" style="padding: 20px 15px 20px 15px;">
+                <div class="wrapper wrapper-content animated fadeInRight">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                </tr>
+                                </thead>
+                                <tbody id="parameterTestMethodTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control testMethodInput" name="Name">
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control testMethodInput" name="Description">
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-success btn-sm" id="saveParameterTestMethodBtn" style="margin-top: 24px;">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

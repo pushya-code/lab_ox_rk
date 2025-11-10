@@ -1,0 +1,73 @@
+{
+  "id": "100001374",
+  "name": "Test & Parameters",
+  "uniqueName": "test_and_parameters",
+  "appName": "lab",
+  "groupName": "Master Data",
+  "subgroupName": null,
+  "sequence": 2,
+  "groupSequence": 32,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-database",
+  "dataObject": "LabService",
+  "listFields": null,
+  "listCondition": null,
+  "listOrderBy": null,
+  "listLogic": null,
+  "inputFields": "Name;Description;JobCardReportFormat;AnalysisReportFormat;FieldDataSheetFormat;DataSheetFormat;NumberOfReadings;Price",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [
+    {
+      "groupButtons": [],
+      "name": "New Test",
+      "sequence": "1",
+      "group": "",
+      "groupSequence": "",
+      "type": "newTestBtn",
+      "icon": "fa-plus",
+      "styleClass": "",
+      "elementId": "",
+      "visibleOnLoad": null
+    }
+  ],
+  "components": [
+    {
+      "name": "testUncertainityPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "allTestAndParametersPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "editTestParameterPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "editTestPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "newTestPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "newParameterItemPanel",
+      "section": "",
+      "sequence": "1"
+    },
+    {
+      "name": "newTestParameterPanel",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

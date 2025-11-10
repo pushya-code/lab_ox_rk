@@ -1,0 +1,68 @@
+<div class="body">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="wrapper wrapper-content animated fadeInRight">
+                    <div class="ibox-content p-xl" style="border: none;">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <h1 align="center" style="padding-top: 1rem;padding-bottom: 25px;">LIST OF EQUIPMENTS</h1>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                            <tr style="text-align: left;">
+                                <th class="leftBorder">#</th>
+                                <th class="leftBorder">Equipment ID</th>
+                                <th class="leftBorder">Name of Equipment</th>
+                                <th class="leftBorder">Make</th>
+                                <th class="leftBorder">Model</th>
+                                <th class="leftBorder">Year of Make</th>
+                                <th class="leftBorder">Mfg Serial Number</th>
+                                <th class="leftBorder">Range(s)</th>
+                                <th class="leftBorder">Calibration Interval (Month)</th>
+                                <th class="leftBorder">Calibration Date</th>
+                                <th class="leftBorder">Calibration Due Date</th>
+                                <th class="leftBorder rightBorder">Calibrated by</th>
+                            </tr>
+                            </thead>
+                            <tbody id="requestLnItemTable" class="bottomBorderThis"></tbody>
+                        </table>
+                        <table class="invoice-total" style="margin-top: 8rem;">
+                            <tbody>
+                                <tr id="invoiceTotalTr" style="text-align: right;">
+                                    <td style="width: 25%;"><strong>Prepared By :</strong></td>
+                                    <td style="border-bottom: 2px solid grey;width: 25%;">&nbsp;</td>
+                                    <td style="width: 25%;text-align: right"><strong>Authorized Signatory :</strong></td>
+                                    <td style="border-bottom: 2px solid grey;width: 25%;">&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="text-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function foDynamicComponentJS() {
+        var innerHtml = '';
+        $.each(equipmentList, function (i, val) {
+            innerHtml += '<tr class="topBorder" style="text-align: left;">' +
+                '<td class="leftBorder">' + (i + 1) + '</td>' +
+                '<td class="leftBorder">' + val.equipmentId + '</td>' +
+                '<td class="leftBorder">' + val.name + '</td>' +
+                '<td class="leftBorder">' + val.make + '</td>' +
+                '<td class="leftBorder">' + val.model + '</td>' +
+                '<td class="leftBorder">' + val.makeYear + '</td>' +
+                '<td class="leftBorder">' + val.serialNumber + '</td>' +
+                '<td class="leftBorder">' + val.range + '</td>' +
+                '<td class="leftBorder">' + val.calibrationFrequency + '</td>' +
+                '<td class="leftBorder">' + val.lastCalibrationDate + '</td>' +
+                '<td class="leftBorder">' + val.calibrationDueDate + '</td>' +
+                '<td class="leftBorder rightBorder">' + val.calibrationCompany.name + '</td></tr>';
+        });
+        $('#requestLnItemTable').append(innerHtml);
+    }
+</script>

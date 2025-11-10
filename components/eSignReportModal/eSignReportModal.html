@@ -1,0 +1,61 @@
+<style>
+    .eSignReportInput{
+        resize: none;
+    }
+</style>
+<div class="modal inmodal fade" id="eSignReportModal" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">eSign Report</h4>
+                <!-- <small class="font-bold">Define a test and test method for the Sample</small> -->
+            </div>
+            <div class="modal-body">
+                <div class="row" id="addESignatureDetailsRow" style="padding-bottom: 10px;">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>User's Name</label>
+                            <input type="text" class="form-control eSignUserName" readonly/>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" class="form-control eSignReportInput" name="location" id="locationInput"/>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea rows="5" class="form-control eSignReportInput" name="reason" style="resize: none;"></textarea>
+                        </div>
+                    </div>
+                    <input type="hidden" class="form-control eSignReportInput" name="type" value="Analysis Report">
+                    <input type="hidden" class="form-control eSignReportInput" name="refNumber">
+                    <input type="hidden" class="form-control eSignReportInput" name="name">
+                    <input type="hidden" class="form-control eSignReportInput" name="sourceRefNumber">
+                    <input type="hidden" class="form-control eSignReportInput" name="sourceType" value="analysis_report">
+                </div>
+                <div class="row" id="eSignReportPasswordFieldRow" style="display: none;padding-bottom: 10px;">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>User's Name</label>
+                            <input type="text" class="form-control eSignUserName" readonly/>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="eSignReportPasswordField"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" id="closeESignReportModal">Close</button>
+                <button type="button" class="btn btn-white"  id="showVerficationRowBtn">Step 2: Verification</button>
+                <button type="button" class="btn btn-success" id="eSignReportCompleBtn">Complete Signing</button>
+            </div>
+        </div>
+    </div>
+</div>

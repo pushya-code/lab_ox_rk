@@ -1,0 +1,7 @@
+{
+  "name": "TaxBracket",
+  "label": "Tax Bracket",
+  "description": null,
+  "dataImport": true,
+  "setupAvailable": true
+}

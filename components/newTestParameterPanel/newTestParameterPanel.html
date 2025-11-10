@@ -1,0 +1,137 @@
+<div class="row animated fadeInRight aasaanPanel" id="newTestParameterPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Parameter  <small>New</small></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showTestOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="createParameterBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="parameterObj" action="/lb/services/create_parameter_json" method="post" id="newParameterForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control" id="parameterName" name="Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Specification</label>
+                                <input type="text" class="form-control" name="Specification">
+                            </div>
+                            <div class="form-group">
+                                <label>Charge</label>
+                                <input type="number" class="form-control" name="Price" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Permissible Limit (min.)</label>
+                                <input type="text" class="form-control" name="MinLimit" >
+                            </div>
+                            <div class="form-group">
+                                <label>Division</label>
+                                <select class="select2 form-control" name="Division" id="newDivisionList">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Group</label>
+                                <input type="text" class="form-control" name="ParameterGroup">
+                            </div>
+                            <div class="form-group">
+                                <label>Assign Analyst</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control selectSearchInputAutoComplete"/>
+                                <input type="hidden" name="Analyst.Id" class="selectSearchInputAutoCompleteId" aria-description="search/employee" />
+                            </div>
+                            <div class="form-group">
+                                <label>Equipments To Be Used</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control selectSearchInputAutoComplete"/>
+                                <input type="hidden" name="Equipments" class="selectSearchInputAutoCompleteId" aria-description="search/equipment" />
+                            </div>
+                            <div class="form-group">
+                                <label>Default Values</label>
+                                <input type="text" class="form-control" name="DefaultValues">
+                            </div>
+                            <div class="form-group">
+                                <label>Visibility</label>
+                                <select class="select2 form-control" multiple="multiple" name="Visibility">
+                                    <option value="">--none--</option>
+                                    <option value="analysis_report">Analysis Report</option>
+                                    <option value="job_card">Job Card</option>
+                                    <option value="observation_sheet">Observation Sheet</option>
+                                    <option value="quote">Quote</option>
+                                    <option value="invoice">Invoice</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Performed At</label>
+                                <select class="select2 form-control" Name="Type">
+                                    <option value="">--none--</option>
+                                    <option value="Laboratory">Laboratory</option>
+                                    <option value="Field">Field</option>
+                                    <option value="Lab And Field">Lab And Field</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control" name="Description">
+                            </div>
+                            <div class="form-group">
+                                <label>Unit</label>
+                                <select class="select2 form-control" name="Unit" id="newUnitList">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Permissible Limit (max.)</label>
+                                <input type="text" class="form-control" name="maxLimit">
+                            </div>
+                            <div class="form-group">
+                                <label>Sub-Division</label>
+                                <select class="select2 form-control" name="SubDivision" id="newSubDivisionList">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Digits After Decimal</label>
+                                <input type="number" class="form-control" name="NumberOfDecimals" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings (Per Sample)</label>
+                                <input type="number" class="form-control" name="NumberOfReadings" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Number Of Readings (Raw Data Sheet)</label>
+                                <input type="number" class="form-control" name="RawDataReadings" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Display Sequence / Order</label>
+                                <input type="number" class="form-control" name="Sequence" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Options</label>
+                                <input type="text" class="form-control" name="Options">
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label>Formula</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control newParameterInput" name="Formula">
+                                    <div class="input-group-btn">
+                                        <button tabindex="-1" class="btn btn-white" id="newParameter_addVariable" type="button" style="margin-bottom: 5px;">Add Variable</button>
+                                        <button tabindex="-1" class="btn btn-white" id="newParameter_calculate" type="button" style="margin-bottom: 5px;">Calculate</button>
+                                    </div>
+                                </div>
+                                <span class="help-block m-b-none" style="display: none;" id="newParameterFormulaError">Invalid Formula</span>
+                                <span class="help-block m-b-none" style="display: none;" id="newParameterItemSuccess">Your formula is valid!</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

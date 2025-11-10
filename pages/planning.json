@@ -1,0 +1,40 @@
+{
+  "id": "100001250",
+  "name": "Planning",
+  "uniqueName": "planning",
+  "appName": "lab",
+  "groupName": "Laboratory",
+  "subgroupName": null,
+  "sequence": 3,
+  "groupSequence": 31,
+  "subgroupSequence": null,
+  "type": "Custom",
+  "icon": "fa-flask",
+  "dataObject": "LabSampleRequest",
+  "listFields": null,
+  "listCondition": "RequestStatus='QC Planning' OR RequestStatus='QC Analysis' OR RequestStatus='QC'",
+  "listOrderBy": "CreatedDate DESC",
+  "listLogic": null,
+  "inputFields": "ReferenceNumber;Customer.Id;ReceivedDate;SampleType;SampleId;RequestStatus;RequestTotal",
+  "listLayout": null,
+  "inputLayout": null,
+  "dataObjects": [],
+  "buttons": [],
+  "components": [
+    {
+      "name": "allPlanningPanel",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "parameterAllocationModal",
+      "section": "",
+      "sequence": "2"
+    },
+    {
+      "name": "editPlanningPanel",
+      "section": "",
+      "sequence": "2"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<div class="row animated fadeInRight aasaanPanel" id="newSampleGroupPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>New  <small>Sample Group</small></h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showAllSampleGroupOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-success btn-sm" id="newSampleGroupSaveBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="stObj" action="/lb/sampletypes/create_json" method="post" id="newSampleGroupCreateForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-control" name="Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Short Code</label>
+                                <input type="text" class="form-control" maxlength="5" id="newShortCodeInput" name="ShortCode" required onkeyup="this.value = this.value.toUpperCase();">
+                                <span class="help-block m-b-none" id="newShortCodeInputHelp" style="display: none;">This is not unique. Please try again.</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Test</label>
+                                <select class="select2 form-control" name="DefaultTests" id="newSampleTestInput" multiple>
+                                    <option value="">--none--</option>
+                                </select>                            
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" class="form-control" name="Description">
+                            </div>
+                            <div class="form-group">
+                                <label>Layout</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control selectSearchInputAutoComplete"/>
+                                <input type="hidden" name="Layout.Id" class="selectSearchInputAutoCompleteId" aria-description="search/layout" />
+                            </div>
+                            <div class="form-group" id="newSampleLayoutInput" style="display: none;">
+                                <label>Sample Layout</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control selectSearchInputAutoComplete"/>
+                                <input type="hidden" name="SampleLayout.Id" class="selectSearchInputAutoCompleteId" aria-description="search/layout" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+{
+  "name": "StackVelocity",
+  "label": "StackVelocity",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

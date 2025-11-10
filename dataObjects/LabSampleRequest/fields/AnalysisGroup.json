@@ -1,0 +1,9 @@
+{
+  "name": "AnalysisGroup",
+  "label": "AnalysisGroup",
+  "dataType": "String",
+  "dataLength": "255",
+  "description": null,
+  "sequenceFormat": null,
+  "dataObject": "LabSampleRequest"
+}

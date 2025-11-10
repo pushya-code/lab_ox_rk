@@ -1,0 +1,154 @@
+[
+  {
+    "id": "100042318",
+    "name": "Multiple Samples Per Request",
+    "uniqueName": "multiple_samples_per_request",
+    "description": null,
+    "isActive": true,
+    "value": null
+  },
+  {
+    "id": "100042319",
+    "name": "Generate ULR In Inward",
+    "uniqueName": "generate_ulr_in_inward",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042320",
+    "name": "Test Methods For Tests",
+    "uniqueName": "test_methods_for_tests",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042321",
+    "name": "Modify Request After Review",
+    "uniqueName": "modify_request_after_review",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042322",
+    "name": "Sample Request Pricing",
+    "uniqueName": "sample_request_pricing",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042323",
+    "name": "Reports Per Service",
+    "uniqueName": "reports_per_service",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042324",
+    "name": "Generate SampleId",
+    "uniqueName": "generate_sampleid",
+    "description": null,
+    "isActive": true,
+    "value": null
+  },
+  {
+    "id": "100042325",
+    "name": "Data Encryption",
+    "uniqueName": "data_encryption",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042326",
+    "name": "Accounting System",
+    "uniqueName": "accounting_system",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042327",
+    "name": "Audit Trails",
+    "uniqueName": "audit_trails",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042328",
+    "name": "Modify Specification in QC",
+    "uniqueName": "modify_specification_in_qc",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042329",
+    "name": "No Equipment selection in analysis",
+    "uniqueName": "no_equipment_selection_analysis",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042330",
+    "name": "Generate ULR In Inward",
+    "uniqueName": "generate_ulr_in_inward",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042331",
+    "name": "Test Methods For Tests",
+    "uniqueName": "test_methods_for_tests",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042332",
+    "name": "Modify Request After Review",
+    "uniqueName": "modify_request_after_review",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042333",
+    "name": "Reports Per Service",
+    "uniqueName": "reports_per_service",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042334",
+    "name": "Generate SampleId",
+    "uniqueName": "generate_sampleid",
+    "description": null,
+    "isActive": true,
+    "value": null
+  },
+  {
+    "id": "100042335",
+    "name": "Data Encryption",
+    "uniqueName": "data_encryption",
+    "description": null,
+    "isActive": false,
+    "value": null
+  },
+  {
+    "id": "100042336",
+    "name": "Accounting System",
+    "uniqueName": "accounting_system",
+    "description": null,
+    "isActive": false,
+    "value": null
+  }
+]

@@ -1,0 +1,57 @@
+<div class="row animated fadeInRight aasaanPanel" id="newServicePanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Add Parameters</h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showRequestOnCancel"><i class="fa fa-times"></i> Cancel </button>
+                    <button type="button" class="btn btn-white btn-sm" id="createRequestLineItemsBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="lnItemObj" action="/lb/create_service_items_json" method="post" id="newRequestLineItemsForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Test</label>
+                                <select class="select2 form-control serviceSelectInput" name="Service.Id" id="serviceSelectList" required>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Parameter</label>
+                                <select class="select2 form-control parameterSelectList" multiple="multiple" name="Description" required>
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Number Of Readings</label>
+                                <input type="number" name="Service.NumberOfReadings" value="1" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Test Method</label>
+                                    <select class="select2 form-control" name="LabTestMethod.Id" id="serviceTestMethod">
+                                        <option value="">--none--</option>
+                                    </select>
+                            </div>
+                        </div>    
+                        <div class="col-sm-6">
+                            <div class="form-group" id="sampleSelectListInput">
+                                <label>Sample</label>
+                                <select class="select2 form-control" multiple="multiple" name="SampleId" id="sampleSelectList">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

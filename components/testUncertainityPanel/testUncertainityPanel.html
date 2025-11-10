@@ -1,0 +1,260 @@
+<div class="row animated fadeInRight aasaanPanel" id="uncertainityPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Measure Of Uncertainty</h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box showTestOnCancel"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="typeAUncertainityBtn"> Add Type-A Uncertainty </button>
+                    <button type="button" class="btn btn-white btn-sm" id="typeBUncertainityBtn"> Add Type-B Uncertainty </button>
+                </div>
+            </div>
+            <div class="ibox-content m-b-sm border-bottom">
+                <div class="table-responsive">
+                    <table class="table table-bordered" >
+                        <thead>
+                        <tr>
+                            <th></th>
+                            <th>Calculation Date</th>
+                            <th>Type</th>
+                            <th>Measured Value</th>
+                            <th>Absolute Error (UB1)</th>
+                            <th>Relative Uncertainty (UB1)</th>
+                        </tr>
+                        </thead>
+                        <tbody id="uncertainityTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row animated fadeInRight aasaanPanel" id="typeAUncertainityPanel" style="display:none;">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h5>Measure Of Uncertainty (Type A)</h5>
+                <div class="ibox-tools">
+                    <button type="button" class="btn btn-white btn-sm close-box" id="newUncertainityCloseBtn"><i class="fa fa-times"></i> Close </button>
+                    <button type="button" class="btn btn-white btn-sm" id="saveTypeAUncertainityOpenModalBtn"><i class="fa fa-check "></i> Save </button>
+                </div>
+            </div>
+            <div class="ibox-content">
+                <form role="form" name="uncertainityObj" action="/lb/equipment/create_equipment_uncertainity" method="post" id="newUncertainityForm">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput1" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput1" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput2" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput2" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput3" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput3" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput4" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput4" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput5" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput5" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput6" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput6" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput7" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput7" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput8" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput8" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput9" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput9" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Observation</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput10" name="Name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Measured Value</label>
+                                <input type="text" class="form-control uncertainityInput uncertainityInput10" name="MeasuredValue" required>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Mean</label>
+                                <input type="number" class="form-control uncertainityInputCalc" name="Mean" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Standard Deviation</label>
+                                <input type="number" class="form-control uncertainityInputCalc" name="StandardDeviation" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Uncertainity (UA)</label>
+                                <input type="number" class="form-control uncertainityInputCalc" name="RelativeUncertainity" required>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="typeBUncertainityPanel" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Type-B Uncertainity</h4>
+                <small class="font-bold">Search for pre-calculated Type-B Uncertainities.</small>
+            </div>
+            <div class="modal-body" style="padding: 20px 15px 20px 15px;">
+                <div class="wrapper wrapper-content animated fadeInRight">
+                    <div class="row">
+                        <div class="col-sm-10">
+                            <div class="form-group">
+                                <label>Equipment/Product/Standard Uncertainity</label>
+                                <select class="select2 form-control" id="uncertainitySelectInput" name="LabUncertainity">
+                                    <option value="">--none--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-success btn-sm" id="addParameterUncertainityBtn" style="margin-top: 24px;"> Add </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal inmodal fade" id="certifyModal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Certify Calculation</h4>
+                <small class="font-bold">Please certify the reading of uncertainty calculations performed</small>
+            </div>
+            <div class="modal-body">
+                <form role="form" name="accountTrObj" action="/lb/imcheck/payment" method="post" id="invoicePaymentForm">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Performed Date</label>
+                                <input type="text" value="" name="PerformedDate" class="datepicker form-control" id="certifyModal_performedDateInput" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Performed By</label>
+                                <input type="text" placeholder="search.." class="typeahead_3 form-control selectSearchInputAutoComplete" />
+                                <input type="hidden" name="PerformedBy" class="selectSearchInputAutoCompleteId" id="certifyModal_performedByInput" aria-description="search/employee" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Verification Code</label>
+                                <input type="text" value="" name="VerificationCode" id="certifyModal_verificationCodeInput" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-white" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" id="saveTypeAUncertainityBtn">Complete</button>
+            </div>
+        </div>
+    </div>
+</div>
